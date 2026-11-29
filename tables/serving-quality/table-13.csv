@@ -1,0 +1,5 @@
+数据,固定版本,抽样范围
+HuggingFaceH4/MATH-500,6e4ed1a2a7,4、5 级共 262 题
+livecodebench/code_generation_lite,0fe84c3912,733 道中等与困难题中，662 题有已通过的独立对照程序
+LiveCodeBench 官方评分器,28fef95ea8,逐题执行全部用例
+已通过的参考提交,6ca212e9c2,与本轮模型输出独立

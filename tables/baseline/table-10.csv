@@ -1,0 +1,3 @@
+Service depth,GPU memory fraction,Weights (GiB),Effective KV pool (GiB),KV blocks
+2,47%,18.24,23.44,16000
+3,47%,18.24,23.36,11960

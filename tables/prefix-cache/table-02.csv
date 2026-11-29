@@ -1,0 +1,23 @@
+深度,路径,位置,比较,任一候选 ID 不同,任一分数位不同,两者均一致
+1,prompt,51200,original-rerun,0,0,51200
+1,prompt,51200,cap3,0,0,51200
+1,prompt,51200,cap5,0,0,51200
+1,decode,12800,original-rerun,0,0,12800
+1,decode,12800,cap3,0,0,12800
+1,decode,12800,cap5,0,0,12800
+2,prompt,51200,original-rerun,0,0,51200
+2,prompt,51200,cap3,0,0,51200
+2,prompt,51200,cap5,0,0,51200
+2,decode,12800,original-rerun,0,0,12800
+2,decode,12800,cap3,0,0,12800
+2,decode,12800,cap5,0,0,12800
+3,prompt,51200,original-rerun,0,0,51200
+3,prompt,51200,cap3,0,0,51200
+3,prompt,51200,cap5,0,0,51200
+3,decode,12800,original-rerun,0,0,12800
+3,decode,12800,cap3,0,0,12800
+3,decode,12800,cap5,0,0,12800
+5,prompt,51200,original-rerun,0,0,51200
+5,prompt,51200,cap5,0,0,51200
+5,decode,12800,original-rerun,0,0,12800
+5,decode,12800,cap5,0,0,12800

@@ -1,0 +1,3 @@
+"(3,3) check",Positions,Split flips / batch8 noise flips,"Mean KL, split / noise","P99 KL, split / noise"
+8-window smoke,"1,024",24 / 19,0.002220 / 0.002180,0.026961 / 0.020919
+200-window full,"25,600",556 / 570,0.003353 / 0.003400,0.034244 / 0.034377

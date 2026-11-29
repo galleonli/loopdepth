@@ -1,0 +1,7 @@
+# Source: Stage 5 a3/d*-r*/from-*/questions*.parquet
+# Method: All formal questions per configuration; repetitions reported separately. Source 0 denotes no priming request.
+mode,source_depth,target_depth,repeat,questions,passed,missing_final,at_limit,output_tokens
+off,0,2,1,300,184,88,89,4209853
+off,0,3,1,300,225,49,50,3213503
+off,0,3,2,300,213,60,60,3418975
+off,0,5,1,300,231,53,53,3194006

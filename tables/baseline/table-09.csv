@@ -1,0 +1,5 @@
+Depth,Loaded weights (GiB),KV pool capacity (GiB),Physical MiB per block,"Blocks for 1,000 tokens","MiB for 1,000 tokens"
+1,18.24,64.52,1.00,485,485.0
+2,18.24,64.28,1.50,485,727.5
+3,18.24,64.20,2.00,485,970.0
+5,18.24,64.15,3.00,485,"1,455.0"

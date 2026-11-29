@@ -1,0 +1,15 @@
+# Source: Stage 4 part3/formal-*/*/shard-*/scores*.parquet
+# Method: All formal questions per configuration; repetitions reported separately. Source 0 denotes no priming request.
+mode,source_depth,target_depth,repeat,questions,passed,missing_final,at_limit,output_tokens
+full,1,3,1,262,189,18,18,524628
+full,2,3,1,262,196,15,15,484317
+full,2,5,1,262,197,12,12,465775
+full,3,2,1,262,192,18,18,520120
+full,3,5,1,262,194,14,14,493068
+full,5,3,1,262,196,11,11,487424
+off,0,1,1,262,174,39,38,644668
+off,0,2,1,262,196,18,18,514807
+off,0,3,1,262,199,13,13,491651
+off,0,3,2,262,196,14,14,485627
+off,0,3,3,262,193,14,14,477175
+off,0,5,1,262,198,12,12,458222
