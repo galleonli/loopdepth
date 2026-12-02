@@ -1,0 +1,2 @@
+system,mix,concurrency,seed,repeat,begin_ns,end_ns,requests,output_tps
+fixed3,12345,8,12281,1,1796026946345955146,1796026978738138905,256,505.80103280155635

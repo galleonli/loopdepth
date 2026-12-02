@@ -1,0 +1,11 @@
+{
+  "name": "c5-invariant",
+  "overlay": "6363843e5b",
+  "batch_invariant": true,
+  "compile_seconds": null,
+  "artifact_bytes": 0,
+  "error": false,
+  "directories": [],
+  "collected_bytes": [],
+  "compilation_disabled": true
+}

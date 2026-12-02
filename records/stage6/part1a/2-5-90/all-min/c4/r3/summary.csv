@@ -1,0 +1,2 @@
+rps,output_tps,begin_ns,end_ns,requests,seed,system,concurrency,rate
+8.068378155685323,516.3762019638607,1795924564091239075,1795924595820044426,256,12283,all-min,4,

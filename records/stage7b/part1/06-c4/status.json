@@ -1,0 +1,15 @@
+{
+  "name": "c4",
+  "overlay": "8c47589c52",
+  "batch_invariant": false,
+  "compile_seconds": 41.46,
+  "artifact_bytes": 70907328,
+  "error": false,
+  "directories": [
+    "072cfc67a3/rank_0_0/backbone"
+  ],
+  "collected_bytes": [
+    20935014
+  ],
+  "compilation_disabled": false
+}

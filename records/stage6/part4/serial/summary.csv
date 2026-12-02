@@ -1,0 +1,3 @@
+phase,positions,different_ids,different_logp_bits,different_greedy
+prompt,2048,0,0,0
+decode,512,0,0,0

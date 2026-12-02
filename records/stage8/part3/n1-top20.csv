@@ -1,0 +1,22 @@
+kernel 组,2 次 µs,2 次 calls,5 次 µs,5 次 calls,差值 µs,calls 差值
+_expert_gemm,892.6,64,1890.34,136,997.74,72
+_qkv_bmm_kernel,428.6,16,1393.7,52,965.1,36
+_ll_gemm_kernel,1668.29,117,2517.01,309,848.72,192
+_attn_res_row_kernel,313.61,85,653.33,193,339.72,108
+_blend_rms_norm_kernel,88.53,24,353.09,96,264.56,72
+_fused_route_kernel,247.62,36,494.27,72,246.65,36
+_rel_attention_kernel,226.67,36,449.24,72,222.57,36
+_sconv_kernel,216.55,72,432.41,144,215.86,72
+_attn_prologue_kernel,149.06,36,296.98,72,147.92,36
+_pair_rms_norm_kernel,40.06,24,161.45,96,121.39,72
+_situ_quantize_kernel,104.78,36,215.02,72,110.24,36
+_rel_decode_combine_kernel,61.96,36,124.08,72,62.12,36
+_combine_kernel,44.86,36,88.78,72,43.92,36
+memcpy32_post,4.01,4,9.88,10,5.87,6
+_mxfp8_gemm,209.09,8,211.84,8,2.75,0
+_gumbel_sample_kernel,19.24,1,20.48,1,1.24,0
+_log_scaling_tau_kernel,1.0,1,1.31,1,0.31,0
+at::native::vectorized_elementwise_kernel,5.11,4,5.22,4,0.11,0
+_rms_norm_kernel,1.69,1,1.79,1,0.1,0
+_get_num_sampled_and_rejected_kernel,2.39,1,2.44,1,0.05,0
+全部组合计,4737.63,642,9334.61,1488,4596.98,846

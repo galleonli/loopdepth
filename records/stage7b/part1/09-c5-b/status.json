@@ -1,0 +1,15 @@
+{
+  "name": "c5-b",
+  "overlay": "6363843e5b",
+  "batch_invariant": false,
+  "compile_seconds": 39.23,
+  "artifact_bytes": 70815907,
+  "error": false,
+  "directories": [
+    "a8f346527c/rank_0_0/backbone"
+  ],
+  "collected_bytes": [
+    20889232
+  ],
+  "compilation_disabled": false
+}

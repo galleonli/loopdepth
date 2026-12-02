@@ -1,0 +1,11 @@
+{
+  "name": "stock-invariant",
+  "overlay": null,
+  "batch_invariant": true,
+  "compile_seconds": null,
+  "artifact_bytes": 0,
+  "error": false,
+  "directories": [],
+  "collected_bytes": [],
+  "compilation_disabled": true
+}

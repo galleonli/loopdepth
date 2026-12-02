@@ -1,0 +1,2 @@
+Transformers,模型类,来源,精度,注意力
+5.24.1,transformers.models.dory.modeling_dory.DoryForCausalLM,Transformers 库内实现,torch.bfloat16,sdpa

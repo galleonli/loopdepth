@@ -1,0 +1,37 @@
+{
+  "source": "https://raw.githubusercontent.com/Azure/AzurePublicDataset/77ed9f007086c68a9780a2091a1259523fef508d/data/AzureLLMInferenceTrace_conv.csv",
+  "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+  "seed": 2026112806,
+  "source_rows": 19366,
+  "sample_rows": 480,
+  "quantile_method": "linear",
+  "distribution": {
+    "input_tokens": {
+      "original": [
+        1022.5,
+        4072.1,
+        4128.05
+      ],
+      "clipped": [
+        1022.5,
+        4072.1,
+        4128.05
+      ],
+      "changed": 2
+    },
+    "output_tokens": {
+      "original": [
+        115.0,
+        415.1,
+        613.3099999999997
+      ],
+      "clipped": [
+        115.0,
+        415.1,
+        512.0
+      ],
+      "changed": 15
+    }
+  },
+  "changed_either": 17
+}

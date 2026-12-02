@@ -1,0 +1,22 @@
+kernel 组,2 次 µs,2 次 calls,5 次 µs,5 次 calls,差值 µs,calls 差值
+_expert_gemm,3824.03,64,7430.95,136,3606.92,72
+_rel_attention_kernel,3269.85,36,6526.14,72,3256.29,36
+cutlass::Kernel2,2691.95,165,5804.55,465,3112.6,300
+_attn_res_row_kernel,366.69,85,781.06,193,414.37,108
+cublasLt::splitKreduce_kernel,175.88,92,475.0,248,299.12,156
+_blend_rms_norm_kernel,92.03,24,369.26,96,277.23,72
+_sconv_kernel,266.38,72,528.61,144,262.23,72
+_k_group_kernel,259.32,36,519.14,72,259.82,36
+_attn_prologue_kernel,206.81,36,432.51,72,225.7,36
+_scatter_kernel,211.91,36,424.21,72,212.3,36
+_route_tokens_kernel,180.32,36,364.73,72,184.41,36
+_pair_rms_norm_kernel,46.39,24,186.92,96,140.53,72
+_situ_quantize_kernel,135.16,36,272.93,72,137.77,36
+_combine_kernel,59.02,36,110.75,72,51.73,36
+_rel_decode_combine_kernel,9.54,6,19.14,12,9.6,6
+Memcpy DtoD (Device -> Device),4.38,4,11.07,10,6.69,6
+_gumbel_sample_kernel,44.5,1,50.35,1,5.85,0
+_log_scaling_tau_kernel,1.1,1,1.26,1,0.16,0
+at::native::vectorized_elementwise_kernel,20.99,3,21.11,3,0.12,0
+at::native::index_elementwise_kernel,4.89,2,4.97,2,0.08,0
+全部组合计,12925.77,808,25385.3,1924,12459.53,1116

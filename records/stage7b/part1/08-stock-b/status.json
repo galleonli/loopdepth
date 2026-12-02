@@ -1,0 +1,15 @@
+{
+  "name": "stock-b",
+  "overlay": null,
+  "batch_invariant": false,
+  "compile_seconds": 40.33,
+  "artifact_bytes": 72356444,
+  "error": false,
+  "directories": [
+    "adfe325044/rank_0_0/backbone"
+  ],
+  "collected_bytes": [
+    20963577
+  ],
+  "compilation_disabled": false
+}

@@ -1,0 +1,3 @@
+模型,采样设置,输出上限
+TML（阶段 5 A3）,贪心，temperature=0，未显式传入 top_p,30000
+Dory,temperature=1.0，top_p=0.95，seed=6928,30000

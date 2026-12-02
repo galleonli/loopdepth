@@ -1,0 +1,7 @@
+{
+  "transformers": "5.24.1",
+  "torch": "2.14.0+cu130",
+  "model_class": "transformers.models.dory.modeling_dory.DoryForCausalLM",
+  "dtype": "torch.bfloat16",
+  "attention": "sdpa"
+}

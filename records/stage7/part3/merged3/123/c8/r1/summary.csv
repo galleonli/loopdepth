@@ -1,0 +1,2 @@
+system,mix,concurrency,seed,repeat,begin_ns,end_ns,requests,output_tps
+merged3,123,8,12281,1,1796028917231167362,1796028957789989842,256,403.95650066219577

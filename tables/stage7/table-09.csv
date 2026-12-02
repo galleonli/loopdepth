@@ -1,0 +1,5 @@
+模型,阶段,位置,前二 ID 不同,前二 logprob 位不同,生成 token 比较数,生成 token 不同
+qwen,prompt,2048,0,0,8,0
+qwen,decode,512,0,0,512,0
+dory,prompt,2048,89,2036,8,0
+dory,decode,512,276,512,512,254

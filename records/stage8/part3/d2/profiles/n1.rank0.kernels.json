@@ -1,0 +1,161 @@
+{
+  "span_us": 4704.84,
+  "busy_us": 4738.8,
+  "pre_forward_us": 100.13,
+  "kernels": [
+    {
+      "name": "_ll_gemm_kernel",
+      "us": 1668.29,
+      "pct": 35.21,
+      "calls": 117,
+      "example": "_ll_gemm_kernel"
+    },
+    {
+      "name": "_expert_gemm",
+      "us": 892.6,
+      "pct": 18.84,
+      "calls": 64,
+      "example": "_expert_gemm"
+    },
+    {
+      "name": "_qkv_bmm_kernel",
+      "us": 428.6,
+      "pct": 9.05,
+      "calls": 16,
+      "example": "_qkv_bmm_kernel"
+    },
+    {
+      "name": "_attn_res_row_kernel",
+      "us": 313.61,
+      "pct": 6.62,
+      "calls": 85,
+      "example": "_attn_res_row_kernel"
+    },
+    {
+      "name": "_fused_route_kernel",
+      "us": 247.62,
+      "pct": 5.23,
+      "calls": 36,
+      "example": "_fused_route_kernel"
+    },
+    {
+      "name": "_rel_attention_kernel",
+      "us": 226.67,
+      "pct": 4.78,
+      "calls": 36,
+      "example": "_rel_attention_kernel"
+    },
+    {
+      "name": "_sconv_kernel",
+      "us": 216.55,
+      "pct": 4.57,
+      "calls": 72,
+      "example": "_sconv_kernel"
+    },
+    {
+      "name": "_mxfp8_gemm",
+      "us": 209.09,
+      "pct": 4.41,
+      "calls": 8,
+      "example": "_mxfp8_gemm"
+    },
+    {
+      "name": "_attn_prologue_kernel",
+      "us": 149.06,
+      "pct": 3.15,
+      "calls": 36,
+      "example": "_attn_prologue_kernel"
+    },
+    {
+      "name": "_situ_quantize_kernel",
+      "us": 104.78,
+      "pct": 2.21,
+      "calls": 36,
+      "example": "_situ_quantize_kernel"
+    },
+    {
+      "name": "_blend_rms_norm_kernel",
+      "us": 88.53,
+      "pct": 1.87,
+      "calls": 24,
+      "example": "_blend_rms_norm_kernel"
+    },
+    {
+      "name": "_rel_decode_combine_kernel",
+      "us": 61.96,
+      "pct": 1.31,
+      "calls": 36,
+      "example": "_rel_decode_combine_kernel"
+    },
+    {
+      "name": "_combine_kernel",
+      "us": 44.86,
+      "pct": 0.95,
+      "calls": 36,
+      "example": "_combine_kernel"
+    },
+    {
+      "name": "_pair_rms_norm_kernel",
+      "us": 40.06,
+      "pct": 0.85,
+      "calls": 24,
+      "example": "_pair_rms_norm_kernel"
+    },
+    {
+      "name": "_gumbel_sample_kernel",
+      "us": 19.24,
+      "pct": 0.41,
+      "calls": 1,
+      "example": "_gumbel_sample_kernel"
+    },
+    {
+      "name": "at::native::index_elementwise_kernel",
+      "us": 10.47,
+      "pct": 0.22,
+      "calls": 3,
+      "example": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayR"
+    },
+    {
+      "name": "at::native::vectorized_elementwise_kernel",
+      "us": 5.11,
+      "pct": 0.11,
+      "calls": 4,
+      "example": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2u"
+    },
+    {
+      "name": "memcpy32_post",
+      "us": 4.01,
+      "pct": 0.08,
+      "calls": 4,
+      "example": "memcpy32_post"
+    },
+    {
+      "name": "_get_num_sampled_and_rejected_kernel",
+      "us": 2.39,
+      "pct": 0.05,
+      "calls": 1,
+      "example": "_get_num_sampled_and_rejected_kernel"
+    },
+    {
+      "name": "_rms_norm_kernel",
+      "us": 1.69,
+      "pct": 0.04,
+      "calls": 1,
+      "example": "_rms_norm_kernel"
+    },
+    {
+      "name": "_gumbel_combine_kernel",
+      "us": 1.44,
+      "pct": 0.03,
+      "calls": 1,
+      "example": "_gumbel_combine_kernel"
+    },
+    {
+      "name": "_log_scaling_tau_kernel",
+      "us": 1.0,
+      "pct": 0.02,
+      "calls": 1,
+      "example": "_log_scaling_tau_kernel"
+    }
+  ]
+}

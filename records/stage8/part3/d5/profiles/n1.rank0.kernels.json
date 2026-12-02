@@ -1,0 +1,161 @@
+{
+  "span_us": 9286.89,
+  "busy_us": 9336.33,
+  "pre_forward_us": 208.54,
+  "kernels": [
+    {
+      "name": "_ll_gemm_kernel",
+      "us": 2517.01,
+      "pct": 26.96,
+      "calls": 309,
+      "example": "_ll_gemm_kernel"
+    },
+    {
+      "name": "_expert_gemm",
+      "us": 1890.34,
+      "pct": 20.25,
+      "calls": 136,
+      "example": "_expert_gemm"
+    },
+    {
+      "name": "_qkv_bmm_kernel",
+      "us": 1393.7,
+      "pct": 14.93,
+      "calls": 52,
+      "example": "_qkv_bmm_kernel"
+    },
+    {
+      "name": "_attn_res_row_kernel",
+      "us": 653.33,
+      "pct": 7.0,
+      "calls": 193,
+      "example": "_attn_res_row_kernel"
+    },
+    {
+      "name": "_fused_route_kernel",
+      "us": 494.27,
+      "pct": 5.29,
+      "calls": 72,
+      "example": "_fused_route_kernel"
+    },
+    {
+      "name": "_rel_attention_kernel",
+      "us": 449.24,
+      "pct": 4.81,
+      "calls": 72,
+      "example": "_rel_attention_kernel"
+    },
+    {
+      "name": "_sconv_kernel",
+      "us": 432.41,
+      "pct": 4.63,
+      "calls": 144,
+      "example": "_sconv_kernel"
+    },
+    {
+      "name": "_blend_rms_norm_kernel",
+      "us": 353.09,
+      "pct": 3.78,
+      "calls": 96,
+      "example": "_blend_rms_norm_kernel"
+    },
+    {
+      "name": "_attn_prologue_kernel",
+      "us": 296.98,
+      "pct": 3.18,
+      "calls": 72,
+      "example": "_attn_prologue_kernel"
+    },
+    {
+      "name": "_situ_quantize_kernel",
+      "us": 215.02,
+      "pct": 2.3,
+      "calls": 72,
+      "example": "_situ_quantize_kernel"
+    },
+    {
+      "name": "_mxfp8_gemm",
+      "us": 211.84,
+      "pct": 2.27,
+      "calls": 8,
+      "example": "_mxfp8_gemm"
+    },
+    {
+      "name": "_pair_rms_norm_kernel",
+      "us": 161.45,
+      "pct": 1.73,
+      "calls": 96,
+      "example": "_pair_rms_norm_kernel"
+    },
+    {
+      "name": "_rel_decode_combine_kernel",
+      "us": 124.08,
+      "pct": 1.33,
+      "calls": 72,
+      "example": "_rel_decode_combine_kernel"
+    },
+    {
+      "name": "_combine_kernel",
+      "us": 88.78,
+      "pct": 0.95,
+      "calls": 72,
+      "example": "_combine_kernel"
+    },
+    {
+      "name": "_gumbel_sample_kernel",
+      "us": 20.48,
+      "pct": 0.22,
+      "calls": 1,
+      "example": "_gumbel_sample_kernel"
+    },
+    {
+      "name": "at::native::index_elementwise_kernel",
+      "us": 10.49,
+      "pct": 0.11,
+      "calls": 3,
+      "example": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayR"
+    },
+    {
+      "name": "memcpy32_post",
+      "us": 9.88,
+      "pct": 0.11,
+      "calls": 10,
+      "example": "memcpy32_post"
+    },
+    {
+      "name": "at::native::vectorized_elementwise_kernel",
+      "us": 5.22,
+      "pct": 0.06,
+      "calls": 4,
+      "example": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2u"
+    },
+    {
+      "name": "_get_num_sampled_and_rejected_kernel",
+      "us": 2.44,
+      "pct": 0.03,
+      "calls": 1,
+      "example": "_get_num_sampled_and_rejected_kernel"
+    },
+    {
+      "name": "_rms_norm_kernel",
+      "us": 1.79,
+      "pct": 0.02,
+      "calls": 1,
+      "example": "_rms_norm_kernel"
+    },
+    {
+      "name": "_gumbel_combine_kernel",
+      "us": 1.46,
+      "pct": 0.02,
+      "calls": 1,
+      "example": "_gumbel_combine_kernel"
+    },
+    {
+      "name": "_log_scaling_tau_kernel",
+      "us": 1.31,
+      "pct": 0.01,
+      "calls": 1,
+      "example": "_log_scaling_tau_kernel"
+    }
+  ]
+}
