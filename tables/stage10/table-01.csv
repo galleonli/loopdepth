@@ -1,0 +1,7 @@
+comparison,planned_requests,paired_requests,all_64_tokens_identical,top5_logprob_bits_identical_at_all_64_positions
+batch 01-p2 / 02-k,40,40,40,40
+batch 03-p2 / 02-k,40,40,40,40
+batch 01-p2 / 03-p2,40,40,40,40
+serial 01-p2 / 02-k,40,40,40,40
+serial 03-p2 / 02-k,40,40,40,40
+serial 01-p2 / 03-p2,40,40,40,40

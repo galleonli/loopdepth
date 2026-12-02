@@ -1,0 +1,11 @@
+comparison,planned_requests,paired_requests,all_64_tokens_identical,top5_logprob_bits_identical_at_all_64_positions
+fixed2 / fixed2b serial,10,10,10,10
+fixed1 serial / simultaneous,10,10,7,0
+fixed2 serial / simultaneous,10,10,6,0
+fixed3 serial / simultaneous,10,10,8,0
+fixed4 serial / simultaneous,10,10,5,0
+d1 serial / fixed serial,40,40,40,40
+d1 simultaneous / fixed serial,40,40,26,0
+d2 serial / fixed serial,40,40,40,40
+d2 simultaneous / fixed serial,40,40,26,0
+d2 simultaneous / d1 simultaneous,40,40,40,38

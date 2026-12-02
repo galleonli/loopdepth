@@ -1,0 +1,19 @@
+run,system,prompt_tokens,loops,peak_mib,decoding_mib_20ms_before_free,sample_inside_allocation_call
+01-d1,#63150,1000,1,408.0,408.0,False
+01-d1,#63150,1000,2,408.0,408.0,False
+01-d1,#63150,1000,4,408.0,408.0,False
+01-d1,#63150,4000,1,1512.0,690.0,False
+01-d1,#63150,4000,2,1512.0,690.0,False
+01-d1,#63150,4000,4,1512.0,690.0,False
+01-d1,#63150,8000,1,3024.0,1062.0,False
+01-d1,#63150,8000,2,3024.0,1062.0,False
+01-d1,#63150,8000,4,3024.0,1062.0,False
+02-d2,this change,1000,1,153.0,153.0,False
+02-d2,this change,1000,2,238.0,238.0,False
+02-d2,this change,1000,4,408.0,408.0,False
+02-d2,this change,4000,1,567.0,258.75,False
+02-d2,this change,4000,2,882.0,402.5,False
+02-d2,this change,4000,4,1512.0,690.0,False
+02-d2,this change,8000,1,1134.0,398.25,False
+02-d2,this change,8000,2,1764.0,619.5,False
+02-d2,this change,8000,4,3024.0,1062.0,False

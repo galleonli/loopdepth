@@ -1,0 +1,12 @@
+change,file,added,removed
+d1 vs kv-by-loops (cherry-pick of #63150),tests/models/language/generation/test_dory_per_request_loops.py,97,0
+d1 vs kv-by-loops (cherry-pick of #63150),tests/transformers_utils/test_dory_config.py,38,0
+d1 vs kv-by-loops (cherry-pick of #63150),vllm/model_executor/models/dory.py,156,11
+d1 vs kv-by-loops (cherry-pick of #63150),vllm/transformers_utils/configs/dory.py,42,0
+d1 vs kv-by-loops (cherry-pick of #63150),total: Dory model and config,198,11
+d1 vs kv-by-loops (cherry-pick of #63150),total: other vllm/,0,0
+d1 vs kv-by-loops (cherry-pick of #63150),total: tests/,135,0
+d2 vs d1 (this change on Dory),vllm/model_executor/models/dory.py,56,1
+d2 vs d1 (this change on Dory),total: Dory model and config,56,1
+d2 vs d1 (this change on Dory),total: other vllm/,0,0
+d2 vs d1 (this change on Dory),total: tests/,0,0

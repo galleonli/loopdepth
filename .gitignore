@@ -31,3 +31,10 @@
 !/records/stage8/**/*.csv
 !/records/stage8/**/*.json
 !/records/stage8/**/complete
+!/records/stage9/**/*.csv
+!/records/stage9/**/*.json
+!/records/stage10/**/*.csv
+!/records/stage10/**/*.json
+!/records/stage10/**/*.jsonl
+!/records/stage10/**/*.gz
+!/records/stage10/**/*.txt

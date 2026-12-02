@@ -1,0 +1,5 @@
+run,system,completed,errors,output_tokens_per_s,ttft_p50_ms,ttft_p95_ms,itl_p50_ms,itl_p95_ms,pure_decode_steps,median_requests_per_step,median_step_ms,main_thread_compile_calls,main_thread_compile_s
+01-new-p2,#70924,480,0,608.896,199.51,2717.893,31.084,135.679,2793,32.0,30.909,741,14.475
+02-k,this change,480,0,660.245,210.477,1626.001,30.246,136.453,2795,32.0,30.14,736,0.873
+03-k,this change,480,0,532.954,203.119,4030.263,30.218,137.86,2792,32.0,30.059,735,35.289
+04-new-p2,#70924,480,0,635.814,200.222,1633.274,31.799,137.823,2792,32.0,31.655,738,4.099

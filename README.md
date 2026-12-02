@@ -6,7 +6,7 @@ Measurements for `thinkingmachines/TML-d24-varloop-research` at revision `91a57f
 
 - `tables/<stage>/` contains the reported tables as CSV. Numbers follow each original report and skip administrative tables.
 - `records/<stage>/` contains per-request, per-step, per-position and per-question records as available, with supporting summaries and configuration values. Subdirectories identify configurations, trials and repeats.
-- `measurements/<stage>/` contains measurement clients for the earlier stages and table builders for stages 6 through 9. `figures/` contains the plotting inputs, scripts and PDFs.
+- `measurements/<stage>/` contains measurement clients for the earlier stages, table builders for stages 6 through 9 and the stage 10 measurement clients. `figures/` contains the plotting inputs, scripts and PDFs.
 
 ## Figures and table definitions
 
@@ -206,12 +206,45 @@ TTFT is time to first token. Output-token intervals use neighboring client arriv
 | Table | Unit of observation and calculation |
 |---|---|
 | [table-01](tables/stage9/table-01.csv) | One row per launch. Sort all steps by start time and subtract the later of each step’s start and the preceding step’s end from its end. Report the median in milliseconds for steps with zero prefill tokens and exactly 32 decode requests, together with request counts, whole-run output tokens/s and total main-thread compilation seconds during the load. |
+| [table-02](tables/stage9/table-02.csv) | Part 3a. #70924 at 464e3b0e0c and `loopdepth-kv` on the stage 8 load (480 requests, 32 concurrent). One row per launch, with the median pure-decode step at 32 requests computed as in table-01. |
+| [table-03](tables/stage9/table-03.csv) | Part 3a. One request at a time, maximum 5 passes. Allocator blocks times the physical block stride. `decoding_mib_20ms_before_free` is the usage after the last allocator call that completed 20 ms before the request's blocks were freed. |
+| [table-04](tables/stage9/table-04.csv) | Part 3b. 16 GiB KV pool, 64 requests of 4,000 prompt tokens, 32 concurrent clients. Group A: all requests at 2 passes. Group B: passes 1 to 5 in the ratio 1:2:6:2:1. Running, waiting and KV usage sampled once per second from `/metrics`. |
+
+### Stage 10
+
+| Table | Unit of observation and calculation |
+|---|---|
+| [table-01](tables/stage10/table-01.csv) | TML, #70924 (01-p2, 03-p2) against `loopdepth-kv` (02-k). 40 prompts of 256 tokens, 8 per loop count from 1 to 5, 64 greedy output tokens. `batch`: all 40 in one offline `generate` call. `serial`: one call per prompt. Top-5 logprobs are compared as IEEE 754 binary64 bit patterns. |
+| [table-02](tables/stage10/table-02.csv) | Lines added and removed per file: `d1` is #63150's commit cherry-picked onto `loopdepth-kv`, `d2` is `loopdepth-dory`. |
+| [table-03](tables/stage10/table-03.csv) | Dory with `VLLM_BATCH_INVARIANT=1`. 40 prompts, 10 per loop count from 1 to 4, 64 greedy output tokens. `fixedN` servers start with `n_recurrent_loops=N` on the unmodified base and receive only their 10 prompts. `serial`: one request at a time. `simultaneous`: all requests at once. Bits compared as in table-01. |
+| [table-04](tables/stage10/table-04.csv) | Dory, 128 requests of 1,000 prompt tokens and 128 output tokens, loops 1 to 4 in the ratio 4:1:1:1, 32 concurrent, 32 GiB KV pool. Step time as in stage 9 table-01. |
+| [table-05](tables/stage10/table-05.csv) | Dory, one request at a time, maximum 4 loops. Usage computed as in stage 9 table-03. |
+| [table-06](tables/stage10/table-06.csv) | Dory, KV pool of 4 times the peak of one 4,000-token request on `d1`, 64 requests of 4,000 prompt tokens, 32 concurrent clients. Group A: all at 1 loop. Group B: loops 1 to 4 in the ratio 4:1:1:1. Sampling as in stage 9 table-04. |
+| [table-07](tables/stage10/table-07.csv) | `loopdepth-dory` with `VLLM_GPU_SYNC_CHECK=error`, first 64 requests of the table-04 load. |
+| [table-08](tables/stage10/table-08.csv) | For every pair in table-03 that is not identical, the first output position (from 0) where tokens or top-5 bits differ. |
 
 ### Service review
 
 | Table | Unit of observation and calculation |
 |---|---|
 | [table-01](tables/review/table-01.csv) | For each launch, count successes and errors among the initial 256 requests, then completions, deliberate disconnects and errors among 32 streaming requests. KV usage is reported separately for the two segments. |
+
+## KV sized by each request's loop count (stages 9 and 10)
+
+Stages 9 and 10 measure the change proposed in the vLLM RFC: per-loop KV is allocated only for the loops a request runs.
+
+| Branch | Head | Contents |
+|---|---|---|
+| [`loopdepth-kv`](https://github.com/galleonli/vllm/tree/loopdepth-kv) | `14a183e6789e654d3db15035c7377b74d83fc20a` | vllm-project/vllm#70924 (two commits, unchanged) and the change, on main `ae5ded6f5d6324627bd779c500eb228b8001d22a` |
+| [`loopdepth-dory`](https://github.com/galleonli/vllm/tree/loopdepth-dory) | `a43f9628c8a0a89107f646251aaf39935556e703` | `loopdepth-kv`, then vllm-project/vllm#63150's commit cherry-picked with its author and message, then the change for Dory |
+
+Setup: one RTX PRO 6000 Blackwell Max-Q 96 GB. Models: `thinkingmachines/TML-d24-varloop-research` at `91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d` and `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` at `ee517dd388a9b348890ae1e00dacc5eb4d0c750d`.
+
+- TML servers run with `--hf-overrides '{"text_config": {"loop_max_passes": 5}}'` and requests set `"vllm_xargs": {"loops": n}`.
+- Dory servers run with `--hf-overrides '{"n_recurrent_loops": 2, "max_recurrent_loops": 4, "recurrent_kv_cache_mode": "per_loop"}' --reasoning-parser nemotron_v3` and requests set `"vllm_xargs": {"loops": n}`.
+- With #70924's CUDA graph hook, Dory needs `VLLM_USE_BREAKABLE_CUDAGRAPH=1` outside batch-invariant mode.
+
+Records are in `records/stage9/part3a`, `records/stage9/part3b` and `records/stage10/`. Service logs and billing are not included. The scripts in `measurements/stage10/` are the clients used for the runs.
 
 ## Commit names
 

@@ -1,0 +1,123 @@
+comparison,request,loops,first_token_difference_0based,first_top5_difference_0based
+fixed1 serial / simultaneous,0,1,,2
+fixed1 serial / simultaneous,4,1,,2
+fixed1 serial / simultaneous,8,1,,3
+fixed1 serial / simultaneous,12,1,4,1
+fixed1 serial / simultaneous,16,1,,2
+fixed1 serial / simultaneous,20,1,,4
+fixed1 serial / simultaneous,24,1,,1
+fixed1 serial / simultaneous,28,1,17,1
+fixed1 serial / simultaneous,32,1,23,1
+fixed1 serial / simultaneous,36,1,,3
+fixed2 serial / simultaneous,1,2,,4
+fixed2 serial / simultaneous,5,2,,3
+fixed2 serial / simultaneous,9,2,11,2
+fixed2 serial / simultaneous,13,2,,1
+fixed2 serial / simultaneous,17,2,41,1
+fixed2 serial / simultaneous,21,2,20,2
+fixed2 serial / simultaneous,25,2,,1
+fixed2 serial / simultaneous,29,2,,1
+fixed2 serial / simultaneous,33,2,,1
+fixed2 serial / simultaneous,37,2,19,1
+fixed3 serial / simultaneous,2,3,12,1
+fixed3 serial / simultaneous,6,3,,1
+fixed3 serial / simultaneous,10,3,,2
+fixed3 serial / simultaneous,14,3,,1
+fixed3 serial / simultaneous,18,3,,1
+fixed3 serial / simultaneous,22,3,,1
+fixed3 serial / simultaneous,26,3,,1
+fixed3 serial / simultaneous,30,3,,1
+fixed3 serial / simultaneous,34,3,,1
+fixed3 serial / simultaneous,38,3,18,1
+fixed4 serial / simultaneous,3,4,31,1
+fixed4 serial / simultaneous,7,4,,1
+fixed4 serial / simultaneous,11,4,11,1
+fixed4 serial / simultaneous,15,4,,2
+fixed4 serial / simultaneous,19,4,,1
+fixed4 serial / simultaneous,23,4,4,1
+fixed4 serial / simultaneous,27,4,,1
+fixed4 serial / simultaneous,31,4,26,1
+fixed4 serial / simultaneous,35,4,,1
+fixed4 serial / simultaneous,39,4,41,1
+d1 simultaneous / fixed serial,0,1,,2
+d1 simultaneous / fixed serial,1,2,,4
+d1 simultaneous / fixed serial,2,3,12,1
+d1 simultaneous / fixed serial,3,4,31,1
+d1 simultaneous / fixed serial,4,1,,2
+d1 simultaneous / fixed serial,5,2,,3
+d1 simultaneous / fixed serial,6,3,,1
+d1 simultaneous / fixed serial,7,4,,1
+d1 simultaneous / fixed serial,8,1,,3
+d1 simultaneous / fixed serial,9,2,11,2
+d1 simultaneous / fixed serial,10,3,,2
+d1 simultaneous / fixed serial,11,4,11,1
+d1 simultaneous / fixed serial,12,1,4,1
+d1 simultaneous / fixed serial,13,2,,1
+d1 simultaneous / fixed serial,14,3,,1
+d1 simultaneous / fixed serial,15,4,,2
+d1 simultaneous / fixed serial,16,1,,2
+d1 simultaneous / fixed serial,17,2,41,1
+d1 simultaneous / fixed serial,18,3,,1
+d1 simultaneous / fixed serial,19,4,,1
+d1 simultaneous / fixed serial,20,1,,4
+d1 simultaneous / fixed serial,21,2,20,2
+d1 simultaneous / fixed serial,22,3,,1
+d1 simultaneous / fixed serial,23,4,4,1
+d1 simultaneous / fixed serial,24,1,,1
+d1 simultaneous / fixed serial,25,2,,1
+d1 simultaneous / fixed serial,26,3,,1
+d1 simultaneous / fixed serial,27,4,,1
+d1 simultaneous / fixed serial,28,1,17,1
+d1 simultaneous / fixed serial,29,2,,1
+d1 simultaneous / fixed serial,30,3,,1
+d1 simultaneous / fixed serial,31,4,26,1
+d1 simultaneous / fixed serial,32,1,23,1
+d1 simultaneous / fixed serial,33,2,,1
+d1 simultaneous / fixed serial,34,3,,1
+d1 simultaneous / fixed serial,35,4,,1
+d1 simultaneous / fixed serial,36,1,,3
+d1 simultaneous / fixed serial,37,2,19,1
+d1 simultaneous / fixed serial,38,3,18,1
+d1 simultaneous / fixed serial,39,4,41,1
+d2 simultaneous / fixed serial,0,1,,2
+d2 simultaneous / fixed serial,1,2,,4
+d2 simultaneous / fixed serial,2,3,12,1
+d2 simultaneous / fixed serial,3,4,31,1
+d2 simultaneous / fixed serial,4,1,,2
+d2 simultaneous / fixed serial,5,2,,3
+d2 simultaneous / fixed serial,6,3,,1
+d2 simultaneous / fixed serial,7,4,,1
+d2 simultaneous / fixed serial,8,1,,3
+d2 simultaneous / fixed serial,9,2,11,2
+d2 simultaneous / fixed serial,10,3,,2
+d2 simultaneous / fixed serial,11,4,11,1
+d2 simultaneous / fixed serial,12,1,4,1
+d2 simultaneous / fixed serial,13,2,,1
+d2 simultaneous / fixed serial,14,3,,1
+d2 simultaneous / fixed serial,15,4,,2
+d2 simultaneous / fixed serial,16,1,,2
+d2 simultaneous / fixed serial,17,2,41,1
+d2 simultaneous / fixed serial,18,3,,1
+d2 simultaneous / fixed serial,19,4,,1
+d2 simultaneous / fixed serial,20,1,,4
+d2 simultaneous / fixed serial,21,2,20,2
+d2 simultaneous / fixed serial,22,3,,1
+d2 simultaneous / fixed serial,23,4,4,1
+d2 simultaneous / fixed serial,24,1,,1
+d2 simultaneous / fixed serial,25,2,,1
+d2 simultaneous / fixed serial,26,3,,1
+d2 simultaneous / fixed serial,27,4,,1
+d2 simultaneous / fixed serial,28,1,17,1
+d2 simultaneous / fixed serial,29,2,,1
+d2 simultaneous / fixed serial,30,3,,1
+d2 simultaneous / fixed serial,31,4,26,1
+d2 simultaneous / fixed serial,32,1,23,1
+d2 simultaneous / fixed serial,33,2,,1
+d2 simultaneous / fixed serial,34,3,,1
+d2 simultaneous / fixed serial,35,4,,1
+d2 simultaneous / fixed serial,36,1,,3
+d2 simultaneous / fixed serial,37,2,19,1
+d2 simultaneous / fixed serial,38,3,18,1
+d2 simultaneous / fixed serial,39,4,41,1
+d2 simultaneous / d1 simultaneous,7,4,,63
+d2 simultaneous / d1 simultaneous,26,3,,63

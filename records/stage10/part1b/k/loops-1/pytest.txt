@@ -1,0 +1,29 @@
+/workspace/env-new/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+  /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=3066) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+  /workspace/k-tests/tests/models/inkling2/test_model.py:308: UserWarning: Test0:
+  Matched tokens:	[621, 355, 230, 804, 443, 172]
+  1 passes:	''	{505: Logprob(logprob=-4.4192585945129395, rank=1, decoded_token=None), 305: Logprob(logprob=-4.435518264770508, rank=2, decoded_token=None), 658: Logprob(logprob=-4.547051906585693, rank=3, decoded_token=None), 427: Logprob(logprob=-4.578596115112305, rank=4, decoded_token=None), 799: Logprob(logprob=-4.632655143737793, rank=5, decoded_token=None)}
+  mixed row 0:	''	{305: Logprob(logprob=-4.422348976135254, rank=1, decoded_token=None), 505: Logprob(logprob=-4.459970951080322, rank=2, decoded_token=None), 658: Logprob(logprob=-4.606021881103516, rank=3, decoded_token=None), 427: Logprob(logprob=-4.623278617858887, rank=4, decoded_token=None), 792: Logprob(logprob=-4.650069236755371, rank=5, decoded_token=None)}
+    check_logprobs_close(
+
+tests/models/inkling2/test_model.py::test_tiny_looped_model_per_request_loops
+  /workspace/k-tests/tests/models/inkling2/test_model.py:308: UserWarning: Test0:
+  Matched tokens:	[621, 355, 230, 804, 443, 172]
+  fixed 1:	''	{505: Logprob(logprob=-4.4192585945129395, rank=1, decoded_token=None), 305: Logprob(logprob=-4.435518264770508, rank=2, decoded_token=None), 658: Logprob(logprob=-4.547051906585693, rank=3, decoded_token=None), 427: Logprob(logprob=-4.578596115112305, rank=4, decoded_token=None), 799: Logprob(logprob=-4.632655143737793, rank=5, decoded_token=None)}
+  mixed row 0:	''	{305: Logprob(logprob=-4.422348976135254, rank=1, decoded_token=None), 505: Logprob(logprob=-4.459970951080322, rank=2, decoded_token=None), 658: Logprob(logprob=-4.606021881103516, rank=3, decoded_token=None), 427: Logprob(logprob=-4.623278617858887, rank=4, decoded_token=None), 792: Logprob(logprob=-4.650069236755371, rank=5, decoded_token=None)}
+    check_logprobs_close(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 6 warnings in 26.30s

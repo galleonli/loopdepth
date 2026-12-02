@@ -1,0 +1,21 @@
+{
+  "config": {
+    "model": "thinkingmachines/TML-d24-varloop-research",
+    "revision": "91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d",
+    "hf_overrides": {
+      "text_config": {
+        "loop_max_passes": 5
+      }
+    },
+    "max_num_seqs": 64,
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 12288,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "gpu_memory_utilization": 0.9,
+    "scheduler_cls": "offline_trace.Scheduler"
+  },
+  "overlay": "p2",
+  "imported_file": "/workspace/overlays/p2/vllm/__init__.py",
+  "multiprocessing": "0"
+}

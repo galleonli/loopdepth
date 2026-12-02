@@ -1,0 +1,5 @@
+run,system,completed,errors,output_tokens_per_s,ttft_p50_ms,ttft_p95_ms,itl_p50_ms,itl_p95_ms,pure_decode_steps,median_step_ms_at_32_requests,main_thread_compile_s
+01-d1,#63150,128,0,340.022,4221.519,5659.646,49.919,50.862,502,49.922,0.0
+02-d2,this change,128,0,345.932,4212.202,5679.142,48.306,49.947,502,48.357,0.0
+03-d2,this change,128,0,345.635,4222.77,5687.354,48.289,49.143,502,48.325,0.0
+04-d1,#63150,128,0,339.033,4239.954,5718.003,49.885,50.596,502,49.898,0.0
