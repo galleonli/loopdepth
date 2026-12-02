@@ -1,0 +1,9 @@
+run,base,system,completed,errors,output_tokens_per_s,pure_decode_32_median_ms,main_thread_compile_s
+01-old-fixed5,e83c9daa25,fixed5,480,0,577.005,35.69,3.753
+02-new-fixed5,ae5ded6f5d,fixed5,480,0,161.759,35.00,429.992
+03-old-merged,e83c9daa25,merged,480,0,723.341,27.86,0.130
+04-new-p2,ae5ded6f5d,p2,480,0,534.221,31.48,35.060
+05-new-p2,ae5ded6f5d,p2,480,0,547.555,31.73,30.102
+06-old-merged,e83c9daa25,merged,480,0,724.675,27.93,0.007
+07-new-fixed5,ae5ded6f5d,fixed5,480,0,543.887,35.91,11.487
+08-old-fixed5,e83c9daa25,fixed5,480,0,583.571,35.97,0.007

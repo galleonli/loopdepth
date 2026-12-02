@@ -6,7 +6,7 @@ Measurements for `thinkingmachines/TML-d24-varloop-research` at revision `91a57f
 
 - `tables/<stage>/` contains the reported tables as CSV. Numbers follow each original report and skip administrative tables.
 - `records/<stage>/` contains per-request, per-step, per-position and per-question records as available, with supporting summaries and configuration values. Subdirectories identify configurations, trials and repeats.
-- `measurements/<stage>/` contains measurement clients for the earlier stages and table builders for stages 6 through 8. `figures/` contains the plotting inputs, scripts and PDFs.
+- `measurements/<stage>/` contains measurement clients for the earlier stages and table builders for stages 6 through 9. `figures/` contains the plotting inputs, scripts and PDFs.
 
 ## Figures and table definitions
 
@@ -201,11 +201,31 @@ TTFT is time to first token. Output-token intervals use neighboring client arriv
 | [table-10](tables/stage8/table-10.csv) | Use the same signed duration difference and all-group total for batch size 8. |
 | [table-11](tables/stage8/table-11.csv) | Use the same signed duration difference and all-group total for batch size 32. |
 
+### Stage 9
+
+| Table | Unit of observation and calculation |
+|---|---|
+| [table-01](tables/stage9/table-01.csv) | One row per launch. Sort all steps by start time and subtract the later of each step’s start and the preceding step’s end from its end. Report the median in milliseconds for steps with zero prefill tokens and exactly 32 decode requests, together with request counts, whole-run output tokens/s and total main-thread compilation seconds during the load. |
+
 ### Service review
 
 | Table | Unit of observation and calculation |
 |---|---|
 | [table-01](tables/review/table-01.csv) | For each launch, count successes and errors among the initial 256 requests, then completions, deliberate disconnects and errors among 32 streaming requests. KV usage is reported separately for the two segments. |
+
+## Commit names
+
+The records name engine commits by the hashes they had on the development branch. The public branch `loopdepth` carries the same file trees under the hashes below; only the commit messages differ.
+
+| In the records | On `loopdepth` | Change |
+|---|---|---|
+| `8d24c59a59` | `6a71357155d6ca7393a2a4ee24095ce0466e6fd2` | c1: per-request loop count |
+| `540451af22` | `50effee742414af7f4805aa05212fb1e09c9221e` | c2: per-pass KV groups |
+| `9ca1116fc6` | `c79804644132f3be98b26274eb1347b87d5ac7eb` | c3: CUDA graphs per count, kernel warm-up |
+| `8c47589c52` | `45a9b3575561da1813370212ba72da4c71a57692` | c4: prefix reuse across counts |
+| `6363843e5b` | `258ca7527bab39b7692cffbceb8e796166293fff` | c5: mixed-count decode |
+
+All measurements were taken at c5. The five commits after it on `loopdepth` add unit tests, one fix to the default count, two start-up checks and lint fixes; they were not part of the measured build.
 
 ## Reproduction
 
@@ -213,7 +233,7 @@ To rebuild the tables from the distributed records and redraw Figure 2, run thes
 
 ```sh
 python -m pip install pyarrow==26.0.1 pandas matplotlib
-for stage in stage6 stage6b stage7 stage7b stage8; do
+for stage in stage6 stage6b stage7 stage7b stage8 stage9; do
     python "measurements/$stage/report.py"
 done
 python figures/fig2-step-time.py
@@ -225,7 +245,7 @@ Use an isolated Linux GPU environment for inference. The historical serving stac
 
 From the repository root, set `PYTHONPATH="$PWD/measurements/baseline"` and set `HF_HOME` to the model and dataset cache. Run commands below from the directory named in each section. Run the baseline noise calculation first with `--out "$RUN_DATA"`. Set `WINDOWS_PARQUET="$RUN_DATA/noise.parquet"` in subsequent services. The 200 input windows are regenerated from the pinned WikiText and HumanEval sources by `stage1_common.py`.
 
-For patched services, use the matching source revision in the engine repository. Export the changed `vllm/` files relative to `e83c9daa25`. Run `overlay.py CHANGED_FILES DESTINATION` using the pinned wheel environment, then set `LOOPDEPTH_OVERLAY` to the resulting import tree. For mixed-decode comparisons set `PREFIX_OVERLAY` and `STAGE5_OVERLAY` to the prefix-reuse and merged-decode trees respectively. Set `WORKER_LOGITS_DIR` to the scratch directory used for fixed-batch tensors. Set `VLLM_CHECKOUT` to the engine source checkout for the CPU routing test.
+For patched services, use the matching source revision in the [engine repository](https://github.com/galleonli/vllm/tree/loopdepth). Export the changed `vllm/` files relative to `e83c9daa25`. Run `overlay.py CHANGED_FILES DESTINATION` using the pinned wheel environment, then set `LOOPDEPTH_OVERLAY` to the resulting import tree. For mixed-decode comparisons set `PREFIX_OVERLAY` and `STAGE5_OVERLAY` to the prefix-reuse and merged-decode trees respectively. Set `WORKER_LOGITS_DIR` to the scratch directory used for fixed-batch tensors. Set `VLLM_CHECKOUT` to the engine source checkout for the CPU routing test.
 
 For quality measurements, set `BENCHMARK_DATA` to a private external data directory and `JUDGE_ROOT` to a dedicated empty directory. The judge uses Linux chroot, seccomp, an unprivileged child, timeouts, system Python 3.12, NumPy and sortedcontainers. Run `bash prepare_judge.sh` as root on the dedicated Linux judge host. Run `fetch_quality.py` and then `quality_data.py prepare` for the pinned LiveCodeBench and MATH inputs. The script `reference_programs.py` collects published judging controls. Set the following external inputs to reproduce the original fixed dialogue examples and supplementary reference checks. Raw benchmark content is not distributed in this artifact.
 
@@ -337,9 +357,60 @@ Stage 5. Dialogue, suffix, code-quality and reference controls use `8c47589c52`.
 
 ## Results
 
+All numbers: `thinkingmachines/TML-d24-varloop-research` at revision 91a57fe, one RTX PRO 6000 Blackwell Max-Q 96 GB. Every system was started twice, in interleaved order; both runs are reported.
+
+**What each commit contributes** (stage 8, part 1a). 480 requests with real prompt lengths, loop counts drawn in the training ratio 1:2:6:2:1, 32 concurrent requests, no prefix caching, 32 GiB KV pool. Output tokens per second:
+
+| system | run 1 | run 2 |
+|---|---|---|
+| every request at 3 passes | 796.66 | 829.74 |
+| every request at 5 passes | 552.62 | 554.28 |
+| c1: per-request loop count | 101.08 | 103.68 |
+| c2: + per-pass KV groups | 96.55 | 101.2 |
+| c3: + CUDA graphs per count | 434.5 | 431.77 |
+| c4: + prefix reuse across counts | 434.84 | 435.61 |
+| c5: + mixed-count decode | 674.71 | 677.83 |
+
+**KV allocated for one request** (stage 8, part 1b), at admission, maximum 5 passes:
+
+| prompt tokens | 2 passes, before c2 | 2 passes, from c2 on | 5 passes |
+|---|---|---|---|
+| 1,000 | 1,422 MiB | 711 MiB | 1,422 MiB |
+| 4,000 | 5,652 MiB | 2,826 MiB | 5,652 MiB |
+| 8,000 | 11,286 MiB | 5,643 MiB | 11,286 MiB |
+
+**Prefix reuse when a conversation changes its loop count** (stage 8, part 2). 64 two-turn conversations of about 2,000 tokens, the second turn at a different count, 16 concurrent. Without reuse across counts (c3) 0 of 64 second turns hit the prefix cache and the median time to first token was 850 and 854 ms. With it (c4) 64 of 64 hit and the median was 269 and 299 ms. A fixed-count server without a count change: 288 and 285 ms.
+
+**Cost of one loop pass** (stage 8, part 3), GPU forward time from `vllm bench forward`, 1,024 tokens of context per request: 1.49 ms at 1 request, 2.04 ms at 3, 2.32 ms at 8, 4.06 ms at 32.
+
+Earlier stages (quality per loop count, two-count mixes, prefix reuse quality) are in the stage folders.
+
 ## Comparison with upstream
 
+Three upstream PRs add per-request loop counts: vllm-project/vllm#63150 (Dory 1.0, draft), #69214 (Dory 1.5, open) and #70924 (this checkpoint, closed). All three run a batch to its largest count. Where each pass has its own KV cache (always for #70924, `per_loop` mode for the two Dory PRs), they allocate that KV for the maximum count on every request. #70924 also routes rows past their count to no expert.
+
+This fork differs in three ways: per-pass KV is allocated for each request's own count, prefix KV is reused across counts, and in pure decode steps each pass runs only on the rows that still need it.
+
+**Measured against #70924's code** (stage 9, part 1), same GPU, same 480 requests as above. #70924 was run at its head 464e3b0e0c on its own base (main ae5ded6f5d); this fork on its base (main e83c9daa25). Median duration of pure decode steps with 32 requests, two runs each:
+
+| system | base | step ms, run 1 | step ms, run 2 |
+|---|---|---|---|
+| every request at 5 passes | e83c9daa25 | 35.69 | 35.97 |
+| this fork, mixed-count decode | e83c9daa25 | 27.86 | 27.93 |
+| every request at 5 passes | ae5ded6f5d | 35.00 | 35.91 |
+| #70924 | ae5ded6f5d | 31.48 | 31.73 |
+
+Step time is used because the newer base compiles kernels during the load on this GPU type, which distorts end-to-end throughput there (one of its runs spent 430 s compiling). On the older base, end-to-end throughput was 723.4 and 724.7 tok/s for mixed-count decode against 577.0 and 583.6 for every request at 5 passes.
+
 ## Limitations
+
+- One checkpoint and one GPU type.
+- On this checkpoint 3 passes is the best accuracy/cost point, and serving the training mix of counts is 17-20% slower than serving every request at 3 passes.
+- Mixed-count decode applies to pure decode steps only. Steps with prefill run per count.
+- Outputs of mixed-count batches have not been compared bit for bit with fixed-count servers: vLLM main has no batch-invariant mode for this model.
+- The change adds about 590 lines to engine files shared by all models, and the per-pass KV grouping lives in shared planning code. Two upstream unit tests fail because of that.
+- The admission order estimate does not count prefix hits across loop counts. It affects ordering only.
+- Preemption with per-pass KV groups is covered by unit tests only.
 
 ## License
 
