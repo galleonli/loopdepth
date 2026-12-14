@@ -2,7 +2,7 @@
 
 A looped LLM runs the same block of layers several times per token. This repository holds the measurements for a vLLM fork in which each request picks its own loop count. The engine changes are on the [`loopdepth`](https://github.com/galleonli/vllm/tree/loopdepth) branch of galleonli/vllm, and the per-loop KV allocation is proposed upstream in [vllm-project/vllm#71427](https://github.com/vllm-project/vllm/issues/71427).
 
-On `thinkingmachines/TML-d24-varloop-research` with a mix of loop counts, running requests of different counts in the same decode step raises output throughput from about 435 to about 676 tokens/s, 22% above running every request at the maximum of 5 passes. Allocating per-pass KV only for the passes a request runs halves what a 2-pass request holds. Reusing the prefix cache across loop counts lowers the median time to first token of a second turn from about 850 ms to under 300 ms. See [Results](#results) and [Comparison with upstream](#comparison-with-upstream).
+On `thinkingmachines/TML-d24-varloop-research` with a mix of loop counts, running requests of different counts in the same decode step raises output throughput from about 435 to about 676 tokens/s, 22% above running every request at the maximum of 5 passes. Allocating per-pass KV only for the passes a request runs halves what a 2-pass request holds. Reusing the prefix cache across loop counts lowers the median time to first token of a second turn from about 850 ms to under 300 ms, and by 3.4 to 10.8 times when turns are sent one at a time with histories of 2,000 and 8,000 tokens. See [Results](#results) and [Comparison with upstream](#comparison-with-upstream).
 
 Measurements for `thinkingmachines/TML-d24-varloop-research` at revision `91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d`. The records cover variable-depth serving, cache use and output quality, including the Mini, Qwen and Dory controls specified for individual stages. Each scored repeat has its own records.
 
@@ -417,6 +417,17 @@ All numbers: `thinkingmachines/TML-d24-varloop-research` at revision 91a57fe, on
 | 8,000 | 11,286 MiB | 5,643 MiB | 11,286 MiB |
 
 **Prefix reuse when a conversation changes its loop count** (stage 8, part 2). 64 two-turn conversations of about 2,000 tokens, the second turn at a different count, 16 concurrent. Without reuse across counts (c3) 0 of 64 second turns hit the prefix cache and the median time to first token was 850 and 854 ms. With it (c4) 64 of 64 hit and the median was 269 and 299 ms. A fixed-count server without a count change: 288 and 285 ms.
+
+The same comparison with one conversation at a time (stage 5, [table-02](tables/merged-decode/table-02.csv)). 40 two-turn conversations per cell, one run, median time to first token of the second turn in ms:
+
+| history tokens | first turn → second turn | without reuse | with reuse | ratio |
+|---|---|---|---|---|
+| 2,000 | 2 → 3 passes | 798.1 | 172.7 | 4.6 |
+| 2,000 | 3 → 2 passes | 456.7 | 133.6 | 3.4 |
+| 8,000 | 2 → 3 passes | 1,603.9 | 148.4 | 10.8 |
+| 8,000 | 3 → 2 passes | 1,216.3 | 113.6 | 10.7 |
+
+A second turn at an unchanged count of 3 took 177.0 ms (2,000 tokens) and 213.1 ms (8,000 tokens).
 
 **Cost of one loop pass** (stage 8, part 3), GPU forward time from `vllm bench forward`, 1,024 tokens of context per request: 1.49 ms at 1 request, 2.04 ms at 3, 2.32 ms at 8, 4.06 ms at 32.
 
