@@ -1,5 +1,9 @@
 # Variable-depth loop inference measurements
 
+A looped LLM runs the same block of layers several times per token. This repository holds the measurements for a vLLM fork in which each request picks its own loop count. The engine changes are on the [`loopdepth`](https://github.com/galleonli/vllm/tree/loopdepth) branch of galleonli/vllm, and the per-loop KV allocation is proposed upstream in [vllm-project/vllm#71427](https://github.com/vllm-project/vllm/issues/71427).
+
+On `thinkingmachines/TML-d24-varloop-research` with a mix of loop counts, running requests of different counts in the same decode step raises output throughput from about 435 to about 676 tokens/s, 22% above running every request at the maximum of 5 passes. Allocating per-pass KV only for the passes a request runs halves what a 2-pass request holds. Reusing the prefix cache across loop counts lowers the median time to first token of a second turn from about 850 ms to under 300 ms. See [Results](#results) and [Comparison with upstream](#comparison-with-upstream).
+
 Measurements for `thinkingmachines/TML-d24-varloop-research` at revision `91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d`. The records cover variable-depth serving, cache use and output quality, including the Mini, Qwen and Dory controls specified for individual stages. Each scored repeat has its own records.
 
 ## Directory guide
