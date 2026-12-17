@@ -22,7 +22,11 @@ The `loopdepth` branch has five commits, and each one was measured on its own:
 
 All numbers below are for `thinkingmachines/TML-d24-varloop-research` at revision 91a57fe on one RTX PRO 6000 Blackwell Max-Q 96 GB. Every system was started twice, in interleaved order, and both runs are reported.
 
-**Throughput after each commit** ([table](tables/stage8/table-02.csv)). 480 requests with real prompt lengths, loop counts drawn in the training ratio 1:2:6:2:1, 32 concurrent requests, no prefix caching, 32 GiB KV pool. Output tokens per second:
+**Throughput after each commit** ([table](tables/stage8/table-02.csv)). 480 requests with real prompt lengths, loop counts drawn in the training ratio 1:2:6:2:1, 32 concurrent requests, no prefix caching, 32 GiB KV pool.
+
+![Output throughput after each commit](figures/commit-throughput.png)
+
+Output tokens per second for each launch:
 
 | system | run 1 | run 2 |
 |---|---|---|
@@ -56,6 +60,8 @@ With one conversation at a time ([table](tables/merged-decode/table-02.csv)), 40
 | 8,000 | 3 → 2 passes | 1,216.3 | 113.6 | 10.7 |
 
 A second turn at an unchanged count of 3 took 177.0 ms with 2,000 tokens of history and 213.1 ms with 8,000.
+
+![Second-turn time to first token with and without prefix reuse across loop counts](figures/fig4-turn-ttft.png)
 
 **Cost of one loop pass** ([table](tables/stage8/table-07.csv)). GPU forward time from `vllm bench forward` with 1,024 tokens of context per request: 1.49 ms at 1 request, 2.04 ms at 3, 2.32 ms at 8 and 4.06 ms at 32.
 

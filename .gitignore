@@ -40,3 +40,4 @@
 !/records/stage10/**/*.txt
 !/docs/
 !/docs/*.md
+!/figures/*.png

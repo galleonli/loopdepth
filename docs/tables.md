@@ -25,6 +25,7 @@ Each plot reads the CSV with its basename. The three additional figure CSVs summ
 
 | Figure | Input, script and PDF (common basename) | Measurement |
 |---|---|---|
+| – | `commit-throughput` | Output throughput after each engine commit, from stage 8 table-02. Bars are the mean of two launches, dots the launches. PNG and PDF. |
 | 1 | `fig1-throughput` | End-to-end output throughput, three repeats at concurrency 32. |
 | 2 | `fig2-step-time` | [Stage 6 step times](../figures/fig2-step-time.pdf). Within each trial, sort by completion time and keep pure decode steps of the target batch size that start before the previous step completes. Lines show median completion intervals in milliseconds and shading shows P10 to P90 across three trials. The CSV gives the sample size at each point. |
 | 3 | `fig3-prefix-nll` | Mean next-token negative log likelihood with prefix reuse minus the cold score at the target depth. |
