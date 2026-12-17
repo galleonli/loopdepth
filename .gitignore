@@ -38,3 +38,5 @@
 !/records/stage10/**/*.jsonl
 !/records/stage10/**/*.gz
 !/records/stage10/**/*.txt
+!/docs/
+!/docs/*.md
