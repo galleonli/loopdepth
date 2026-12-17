@@ -1,4 +1,4 @@
-次数,共用缓存,并发,1000 token 实占 B,池中总块,可分配块,每块 B,热身遍数,吞吐中位数,最小值,最大值
+passes,shared cache,concurrency,bytes held at 1000 tokens,total blocks in pool,allocatable blocks,bytes per block,warm-up runs,median throughput,minimum,maximum
 2,0,8,745537536,21845,21844,1572864,2,733.16,729.77,738.23
 2,0,32,745537536,21845,21844,1572864,2,1482.57,1478.52,1495.75
 2,1,8,695205888,32768,32767,1048576,2,723.32,720.96,726.23

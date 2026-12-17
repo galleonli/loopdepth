@@ -1,4 +1,4 @@
-引擎,配置,未命中且相同/未命中,命中且相同/命中,命中分组变化,首遍命中 token,次遍命中 token,首遍首步请求,次遍首步请求
+engine,configuration,miss and identical / miss,hit and identical / hit,hit group changes,first-run hit tokens,second-run hit tokens,first-run first-step requests,second-run first-step requests
 14851465c9,s1,22/22,28/28,0,2048,2048,1,1
 14851465c9,s2,0/29,0/21,14,1536,1536,1,1
 14851465c9,s3,21/29,15/21,11,1536,1600,1,1

@@ -1,4 +1,4 @@
-服务,权重 GiB,KV 池 GiB,池内块数
+service,weights GiB,KV pool GiB,blocks in pool
 allocation,18.240,64.234,32888
 dual/d2,18.240,23.461,16016
 dual/d3,18.240,23.375,11968

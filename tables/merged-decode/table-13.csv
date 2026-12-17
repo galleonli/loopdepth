@@ -1,4 +1,4 @@
-组合,系统,到达,重复,热身,执行深度,请求,首 token P50 ms,P95 ms,出字间隔 P50 ms,P95 ms,整遍输出 token/s
+mix,system,arrivals,repeat,warm-up,execution depth,requests,first token P50 ms,first token P95 ms,inter-token P50 ms,inter-token P95 ms,whole-run output token/s
 2-3-50,all-max,closed-c32,r1,2,3,128,445.42,448.44,21.11,21.91,1151.91
 2-3-50,all-max,closed-c32,r2,2,3,128,448.22,450.63,21.27,22.24,1142.61
 2-3-50,all-max,closed-c32,r3,2,3,128,451.19,454.56,21.24,22.07,1144.00

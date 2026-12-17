@@ -1,4 +1,4 @@
-启动,遍 1 输出 tok/s,遍 2,遍 3,入选纯解码步数,纯解码 P50 ms
+launch,run 1 output tok/s,run 2,run 3,selected pure decode steps,pure decode P50 ms
 01-stock,7174.73,7093.64,7033.41,12144,3.973
 02-clean,7083.45,7107.54,7083.25,11966,3.956
 03-clean,7169.04,7089.52,7063.12,12138,3.968

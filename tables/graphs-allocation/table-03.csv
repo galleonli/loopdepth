@@ -1,4 +1,4 @@
-上限,次数,并发,原版首次三遍 tok/s,原版补跑后 3 遍 tok/s,改后三遍 tok/s,与补跑差 %,该深度重放的 FULL 图种数,阶段 2 原版 tok/s,阶段 2 改后 tok/s
+limit,passes,concurrency,stock first three runs tok/s,stock three runs after rerun tok/s,modified three runs tok/s,difference from rerun %,distinct FULL graphs replayed at this depth,stage 2 stock tok/s,stage 2 modified tok/s
 3,1,8,1248.9,1248.0,1232.6,-1.2,5,—,—
 3,1,32,1359.1,2720.5,2735.5,0.6,5,394.4,—
 3,2,8,855.9,857.7,852.6,-0.6,4,858.6,219.2

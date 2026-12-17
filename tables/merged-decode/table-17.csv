@@ -1,4 +1,4 @@
-组合,启动对照,merged 启动差（秒）,FULL 图数差,捕获占用差（GiB）
+mix,startup control,merged launch difference (s),FULL graph difference,capture memory difference (GiB)
 2-3-50,sliced,+4.0,160,+0.10
 2-3-90,sliced,+4.0,160,+0.10
 2-5-90,sliced,+6.0,224,+0.16

@@ -1,4 +1,4 @@
-前缀 token,次数,共用缓存,前缀命中,每步预算 token,平均 NLL (nat/token),首选不同,窗口数,位置数
+prefix tokens,passes,shared cache,prefix hits,token budget per step,mean NLL (nat/token),top choice differs,windows,positions
 1792,2,0,0,8192,1.810253,0,60,15360
 1792,2,0,1,8192,1.810192,784,60,15360
 1792,2,1,0,8192,1.810253,0,60,15360

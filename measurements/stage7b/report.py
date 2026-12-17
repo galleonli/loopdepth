@@ -71,7 +71,7 @@ def matrix(items, cols, out):
                 raise ValueError("Different paired positions")
             row.append(sum((a[k] != b[k] for k in a)))
         values.append([cols[i], *row])
-    table(["启动", *cols], values, out)
+    table(["launch", *cols], values, out)
 
 
 def part1(p):
@@ -114,7 +114,7 @@ def part1(p):
                 s["name"],
                 s["overlay"] or "stock",
                 s["batch_invariant"],
-                ", ".join(dirs) or ("无，模式 NONE" if compile_off else "—"),
+                ", ".join(dirs) or ("none, mode NONE" if compile_off else "—"),
                 s["compile_seconds"]
                 if s["compile_seconds"] is not None
                 else 0
@@ -130,16 +130,16 @@ def part1(p):
     matrix(cols[1], labels, p / "decode-matrix.csv")
     table(
         [
-            "编号",
-            "启动",
-            "引擎目录",
-            "批不变模式",
-            "编译缓存子目录",
-            "编译 s",
-            "编译产物 B",
-            "缓存文件 B",
-            "预填步数",
-            "预填 P50 ms",
+            "index",
+            "launch",
+            "engine directory",
+            "batch-invariant mode",
+            "compile cache subdirectory",
+            "compile s",
+            "compiled bytes",
+            "cache file bytes",
+            "prefill steps",
+            "prefill P50 ms",
         ],
         comp,
         p / "compile.csv",
@@ -211,16 +211,16 @@ def part2(p):
     assert len(main) == 6
     table(
         [
-            "启动",
-            "完成",
-            "报错",
-            "输出 tok/s",
-            "32 请求纯解码 P50 ms",
-            "含预填步数",
-            "含预填耗时 %",
-            "小预填步数",
-            "小预填 P50 ms",
-            *[f"标签 {i} 延迟 ms" for i in range(1, 6)],
+            "launch",
+            "completed",
+            "errors",
+            "output tok/s",
+            "pure decode P50 ms at 32 requests",
+            "steps with prefill",
+            "time in prefill steps %",
+            "small prefill steps",
+            "small prefill P50 ms",
+            *[f"label {i} latency ms" for i in range(1, 6)],
         ],
         main,
         p / "azure-runs.csv",
@@ -240,7 +240,7 @@ def part2(p):
         )
         w.writerows(long)
     table(
-        ["merged 启动", "1 种次数", "2 种", "3 种", "4 种", "5 种", "纯解码步总数"],
+        ["merged launch", "1 depth", "2 depths", "3 depths", "4 depths", "5 depths", "total pure decode steps"],
         hist,
         p / "merged-steps.csv",
     )
@@ -268,13 +268,13 @@ def part3(p):
         out.append([path.name, *[round(x, 2) for x in rates], len(dur), quant(dur)])
     assert all((len(v) == 9 for v in grouped.values()))
     table(
-        ["启动", "遍 1 输出 tok/s", "遍 2", "遍 3", "入选纯解码步数", "纯解码 P50 ms"],
+        ["launch", "run 1 output tok/s", "run 2", "run 3", "selected pure decode steps", "pure decode P50 ms"],
         out,
         p / "qwen-runs.csv",
     )
     m = {k: statistics.median(v) for k, v in grouped.items()}
     table(
-        ["原版九遍中位数 tok/s", "本分支九遍中位数 tok/s", "本分支 / 原版"],
+        ["stock median of nine runs tok/s", "this branch median of nine runs tok/s", "this branch / stock"],
         [
             [
                 round(m["stock"], 2),

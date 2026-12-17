@@ -1,4 +1,4 @@
-组合,系统,并发,有深请求标签的步,实际执行深次数的步,纯解码步
+mix,system,concurrency,steps with a deep request label,steps executing the deeper count,pure decode steps
 2-3-50,all-max,c16,3024,3024,3024
 2-3-50,all-max,c32,1512,1512,1512
 2-3-50,all-max,c4,11426,12096,12096

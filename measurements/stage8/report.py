@@ -125,7 +125,7 @@ def part1(p):
                         scale = int(a["block_bytes"]) / 2**20
                         previous = int(events[i - 1]["used_blocks"]) * scale
                         after = int(e["used_blocks"]) * scale
-                        return f"{previous:g} → {after:g}（{(end - b) / 1000:g} µs）"
+                        return f"{previous:g} → {after:g} ({(end - b) / 1000:g} µs)"
                 raise ValueError(f"Missing allocator event at {t}")
 
             probes.append(
@@ -143,27 +143,27 @@ def part1(p):
     assert len(rows) == 14 and len(probes) == 36
     table(
         [
-            "启动",
-            "就绪 s",
-            "显存 MiB",
-            "完成",
-            "报错",
-            "输出 tok/s",
-            "首 token P50 ms",
-            "P95 ms",
-            "出字 P50 ms",
-            "P95 ms",
-            "KV 峰值 %",
-            "纯解码步",
-            "其中图步",
-            "请求数 P50",
-            "步耗时 P50 ms",
-            "含预填耗时 %",
+            "launch",
+            "ready s",
+            "GPU memory MiB",
+            "completed",
+            "errors",
+            "output tok/s",
+            "first token P50 ms",
+            "first token P95 ms",
+            "inter-token P50 ms",
+            "inter-token P95 ms",
+            "KV peak %",
+            "pure decode steps",
+            "of which graph steps",
+            "requests P50",
+            "step time P50 ms",
+            "time in prefill steps %",
         ],
         rows,
         p / "ablation.csv",
     )
-    table(["启动", *[f"次数标签 {i}" for i in range(1, 6)]], labels, p / "labels.csv")
+    table(["launch", *[f"pass label {i}" for i in range(1, 6)]], labels, p / "labels.csv")
     with (p / "latencies-long.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
@@ -192,7 +192,7 @@ def part1(p):
                     rec["success"],
                     rec["errors"],
                     round(float(rec["output_tps"]), 2),
-                    "1a 已完成，读取物理块大小时中断",
+                    "1a finished, stopped while reading the physical block size",
                 ]
             )
         else:
@@ -204,32 +204,32 @@ def part1(p):
                     0,
                     0,
                     "—",
-                    "首条推理请求前，客户端读取块大小时中断",
+                    "stopped before the first inference request, while the client read the block size",
                 ]
             )
     table(
         [
-            "额外启动",
-            "就绪 s",
-            "显存 MiB",
-            "完成请求",
-            "请求报错",
-            "输出 tok/s",
-            "停止位置",
+            "extra launches",
+            "ready s",
+            "GPU memory MiB",
+            "completed requests",
+            "request errors",
+            "output tok/s",
+            "stop position",
         ],
         attempts,
         p / "attempts.csv",
     )
     table(
         [
-            "启动",
-            "输入 token",
-            "标签",
-            "每块 B",
-            "峰值 MiB",
-            "首 token MiB",
-            "末 token MiB",
-            "0.1 s 采样峰值 MiB",
+            "launch",
+            "input tokens",
+            "label",
+            "bytes per block",
+            "peak MiB",
+            "first token MiB",
+            "last token MiB",
+            "peak MiB, 0.1 s samples",
         ],
         probes,
         p / "probe-usage.csv",
@@ -272,19 +272,19 @@ def part2(p):
     assert len(rows) == 8
     table(
         [
-            "启动",
-            "热身遍数",
-            "完成请求",
-            "报错请求",
-            "首轮首 token P50 ms",
+            "launch",
+            "warm-up runs",
+            "completed requests",
+            "failed requests",
+            "first-turn first-token P50 ms",
             *[
                 f"{name} {col}"
-                for name in ("同标签", "异标签")
+                for name in ("same label", "different label")
                 for col in (
-                    "请求数",
-                    "命中请求",
-                    "命中 token",
-                    "首 token P50 ms",
+                    "requests",
+                    "requests with hits",
+                    "hit tokens",
+                    "first token P50 ms",
                     "P95 ms",
                 )
             ],
@@ -328,13 +328,13 @@ def part3(p):
             allkernels[d, name] = {x["name"]: x for x in k["kernels"]}
     table(
         [
-            "次数",
-            "批",
+            "passes",
+            "batch",
             "median_us",
-            "单次最小 µs",
-            "单次最大 µs",
-            "组中位最小 µs",
-            "组中位最大 µs",
+            "min single µs",
+            "max single µs",
+            "min group median µs",
+            "max group median µs",
             "span_us",
             "busy_us",
             "pre_forward_us",
@@ -359,18 +359,18 @@ def part3(p):
             diff.append([key, us, c, vs, e, round(vs - us, 2), e - c])
         diff.sort(key=lambda r: -r[5])
         totals = [
-            "全部组合计",
+            "all groups",
             *[round(sum((r[i] for r in diff)), 2) for i in range(1, 7)],
         ]
         table(
             [
-                "kernel 组",
-                "2 次 µs",
-                "2 次 calls",
-                "5 次 µs",
-                "5 次 calls",
-                "差值 µs",
-                "calls 差值",
+                "kernel group",
+                "µs at 2 passes",
+                "calls at 2 passes",
+                "µs at 5 passes",
+                "calls at 5 passes",
+                "difference µs",
+                "calls difference",
             ],
             [*diff[:20], totals],
             p / f"{name}-top20.csv",

@@ -1,4 +1,4 @@
-检查,阶段或深度对,目标深度,参考分差,位置,首选不同,前两名 ID 不同,对数概率位模式不同
+check,stage or depth pair,target depth,reference score gap,position,top choice differs,top-two IDs differ,logprob bit pattern differs
 e,decode,1,"(.125,.375]",1285,0,0,0
 e,decode,1,"(0,0.125]",788,0,0,0
 e,decode,1,>.375,10727,0,0,0

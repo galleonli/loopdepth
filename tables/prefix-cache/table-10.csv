@@ -1,4 +1,4 @@
-配置,题集,来源深度,请求深度,并发,通过,总数,通过率,耗尽预算,未生成正式回答,"命中 ≥1,408 token"
+configuration,problem set,source depth,request depth,concurrency,passed,total,pass rate,budget exhausted,no formal answer generated,"hit ≥1,408 tokens"
 down3to2,HumanEval,3,2,8,139,164,84.76%,18,15,164
 down3to2,MBPP,3,2,8,385,500,77.00%,99,97,500
 down5to3,HumanEval,5,3,8,141,164,85.98%,21,19,164

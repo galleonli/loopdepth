@@ -157,7 +157,7 @@ def loads(part):
             )
     if not records:
         return
-    header = ["组合", "系统", "负载", "遍数", "吞吐中位数", "最小值", "最大值"]
+    header = ["mix", "system", "load", "runs", "median throughput", "minimum", "maximum"]
     rows = [
         [*k, len(v), round(statistics.median(v), 3), round(min(v), 3), round(max(v), 3)]
         for k, v in sorted(records.items())
@@ -188,12 +188,12 @@ def loads(part):
             for i, n in enumerate(v):
                 grouped[mix, sys, load][i] += n
         header = [
-            "组合",
-            "系统",
-            "并发",
-            "有深请求标签的步",
-            "实际执行深次数的步",
-            "纯解码步",
+            "mix",
+            "system",
+            "concurrency",
+            "steps with a deep request label",
+            "steps executing the deeper count",
+            "pure decode steps",
         ]
         data = [[*k, *v] for k, v in sorted(grouped.items())]
         table(header, data)
@@ -229,7 +229,7 @@ def main():
         tail = text.splitlines()[-1] if text.splitlines() else ""
         n = lambda s: sum((int(a) for a in re.findall("(\\d+) " + s + "\\b", tail)))
         rows.append([rev, n("passed"), n("failed"), n("skipped"), n("errors?"), tail])
-    table(["提交", "通过", "失败", "跳过", "收集或执行错误", "pytest 末行"], rows)
+    table(["commit", "passed", "failed", "skipped", "collection or execution errors", "pytest last line"], rows)
     loads("1a")
     curves = []
     for root in sorted((HERE / "part1b").glob("*/fixed/c*")):
@@ -283,7 +283,7 @@ def main():
     if src.exists():
         x = json.loads(src.read_text())
         table(
-            ["字段", "原 P50/P90/P99", "截断后 P50/P90/P99", "截断行"],
+            ["field", "original P50/P90/P99", "clipped P50/P90/P99", "clipped rows"],
             [
                 [k, v["original"], v["clipped"], v["changed"]]
                 for k, v in x["distribution"].items()
@@ -303,10 +303,10 @@ def main():
     if calibration:
         table(
             [
-                "组合",
-                "all-max 并发 32（请求/s）",
-                "50% 到达率（请求/s）",
-                "85% 到达率（请求/s）",
+                "mix",
+                "all-max at concurrency 32 (requests/s)",
+                "50% arrival rate (requests/s)",
+                "85% arrival rate (requests/s)",
             ],
             calibration,
         )
@@ -316,41 +316,41 @@ def main():
         if counts:
             table(
                 [
-                    "修复后覆盖层",
-                    "冲突文件 / 区段",
-                    "循环次数单测",
-                    "上游调度器延后一个调度步的单测",
+                    "overlay after fix",
+                    "conflicting files / hunks",
+                    "loop count unit tests",
+                    "upstream scheduler test delayed by one scheduling step",
                 ],
                 [["14851465c9", "0 / 0", counts["loop"], counts["deferral"]]],
             )
         table(
             [
-                "版本",
-                "配置",
-                "计划 / 实际服务进程",
-                "可配对请求行",
-                "按前缀命中分组的位一致率",
-                "两遍命中 token 总数",
+                "version",
+                "configuration",
+                "planned / actual service processes",
+                "pairable request rows",
+                "bit agreement by prefix-hit group",
+                "hit tokens over both runs",
             ],
             [
-                ["修复前", "s0–s5", "12 / 0", "0 / 260", "未测", "未测"],
-                ["修复后", "s1–s5", "10 / 0", "0 / 210", "未测", "未测"],
+                ["before fix", "s0–s5", "12 / 0", "0 / 260", "not measured", "not measured"],
+                ["after fix", "s1–s5", "10 / 0", "0 / 210", "not measured", "not measured"],
             ],
         )
         table(
             [
-                "配置",
-                "引擎与复用模式",
-                "修复前实际 / 计划配对数",
-                "修复后实际 / 计划配对数",
+                "configuration",
+                "engine and reuse mode",
+                "pairs before fix, actual / planned",
+                "pairs after fix, actual / planned",
             ],
             [
-                ["s0", "原版，固定 3 次", "0 / 50", "不适用"],
-                ["s1", "merged，固定 3 次，off", "0 / 50", "0 / 50"],
-                ["s2", "merged，2/3 次，off", "0 / 50", "0 / 50"],
-                ["s3", "merged，2/3 次，down", "0 / 50", "0 / 50"],
-                ["s4", "merged，2/3 次，full", "0 / 50", "0 / 50"],
-                ["s5", "merged，共用系统提示，full", "0 / 10", "0 / 10"],
+                ["s0", "stock, fixed 3 passes", "0 / 50", "not applicable"],
+                ["s1", "merged, fixed 3 passes, off", "0 / 50", "0 / 50"],
+                ["s2", "merged, 2/3 passes, off", "0 / 50", "0 / 50"],
+                ["s3", "merged, 2/3 passes, down", "0 / 50", "0 / 50"],
+                ["s4", "merged, 2/3 passes, full", "0 / 50", "0 / 50"],
+                ["s5", "merged, shared system prompt, full", "0 / 10", "0 / 10"],
             ],
         )
     p = HERE / "part4/serial/summary.parquet"
@@ -360,7 +360,7 @@ def main():
     rates = loads("4")
     if rates:
         table(
-            ["并发", "clean / stock（三遍中位数）"],
+            ["concurrency", "clean / stock (median of three runs)"],
             [
                 [
                     k,
@@ -375,25 +375,25 @@ def main():
             ],
         )
     table(
-        ["模型", "采样设置", "输出上限"],
+        ["model", "sampling settings", "output limit"],
         [
-            ["TML（阶段 5 A3）", "贪心，temperature=0，未显式传入 top_p", 30000],
-            ["Dory", "temperature=1.0，top_p=0.95，seed=6928", 30000],
+            ["TML (stage 5 A3)", "greedy, temperature=0, top_p not set", 30000],
+            ["Dory", "temperature=1.0, top_p=0.95, seed=6928", 30000],
         ],
     )
     if (HERE / "part5/quality").is_dir():
         table(
-            ["题集", "数据修订", "题目与评分口径"],
+            ["problem set", "data revision", "problems and scoring"],
             [
                 [
                     "LiveCodeBench release_v6",
                     "livecodebench/code_generation_lite @ 0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
-                    "300 个固定 ID，LiveCodeBench 判分器 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+                    "300 fixed IDs, LiveCodeBench grader 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
                 ],
                 [
                     "MATH-500",
                     "HuggingFaceH4/MATH-500 @ 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
-                    "262 个固定 ID，阶段 4 的答案提取和规范化精确匹配",
+                    "262 fixed IDs, stage 4 answer extraction and normalized exact match",
                 ],
             ],
         )
@@ -404,14 +404,14 @@ def main():
     if qr:
         table(
             [
-                "数据集",
+                "dataset",
                 "k",
-                "遍",
-                "题数",
-                "通过",
-                "缺最终答案",
-                "达到上限",
-                "输出 token",
+                "run",
+                "problems",
+                "passed",
+                "missing final answer",
+                "reached the limit",
+                "output tokens",
             ],
             [
                 [
@@ -439,14 +439,14 @@ def main():
     if group:
         impl = json.loads((HERE / "part6/implementation.json").read_text())
         table(
-            ["Transformers", "模型类", "来源", "精度", "注意力"],
+            ["Transformers", "model class", "source", "precision", "attention"],
             [
                 [
                     impl["transformers"],
                     impl["model_class"],
-                    "Transformers 库内实现"
+                    "Transformers built-in implementation"
                     if impl["model_class"].startswith("transformers.models.")
-                    else "检查点远程代码",
+                    else "checkpoint remote code",
                     impl["dtype"],
                     impl["attention"],
                 ]
@@ -454,15 +454,15 @@ def main():
         )
         table(
             [
-                "模式",
+                "mode",
                 "P",
-                "来源",
-                "目标",
-                "窗口",
-                "位置",
-                "冷启动 NLL",
-                "测量 NLL",
-                "首选不同",
+                "source",
+                "target",
+                "window",
+                "position",
+                "cold NLL",
+                "measured NLL",
+                "top choice differs",
             ],
             [
                 [

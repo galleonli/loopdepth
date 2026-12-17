@@ -1,4 +1,4 @@
-组合,系统,负载,遍数,吞吐中位数,最小值,最大值
+mix,system,load,runs,median throughput,minimum,maximum
 2-3-90,all-max,calibration,1,907.234,907.234,907.234
 2-3-90,all-max,poisson50,2,435.602,425.596,445.608
 2-3-90,all-max,poisson85,2,726.378,709.111,743.646

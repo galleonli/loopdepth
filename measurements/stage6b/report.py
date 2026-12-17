@@ -83,15 +83,15 @@ def main():
         )
     table(
         [
-            "引擎",
-            "配置",
-            "未命中且相同/未命中",
-            "命中且相同/命中",
-            "命中分组变化",
-            "首遍命中 token",
-            "次遍命中 token",
-            "首遍首步请求",
-            "次遍首步请求",
+            "engine",
+            "configuration",
+            "miss and identical / miss",
+            "hit and identical / hit",
+            "hit group changes",
+            "first-run hit tokens",
+            "second-run hit tokens",
+            "first-run first-step requests",
+            "second-run first-step requests",
         ],
         rows,
     )
@@ -136,17 +136,17 @@ def main():
                 )
     table(
         [
-            "次数",
-            "共用缓存",
-            "并发",
-            "1000 token 实占 B",
-            "池中总块",
-            "可分配块",
-            "每块 B",
-            "热身遍数",
-            "吞吐中位数",
-            "最小值",
-            "最大值",
+            "passes",
+            "shared cache",
+            "concurrency",
+            "bytes held at 1000 tokens",
+            "total blocks in pool",
+            "allocatable blocks",
+            "bytes per block",
+            "warm-up runs",
+            "median throughput",
+            "minimum",
+            "maximum",
         ],
         table2,
     )
@@ -174,14 +174,14 @@ def main():
             )
     table(
         [
-            "题集",
-            "次数",
-            "遍次",
-            "题数",
-            "通过",
-            "缺最终答案",
-            "到达上限",
-            "总输出 token",
+            "problem set",
+            "passes",
+            "run",
+            "problems",
+            "passed",
+            "missing final answer",
+            "hit the limit",
+            "total output tokens",
         ],
         qualities,
     )
@@ -242,15 +242,15 @@ def main():
                     )
     table(
         [
-            "前缀 token",
-            "次数",
-            "共用缓存",
-            "前缀命中",
-            "每步预算 token",
-            "平均 NLL (nat/token)",
-            "首选不同",
-            "窗口数",
-            "位置数",
+            "prefix tokens",
+            "passes",
+            "shared cache",
+            "prefix hits",
+            "token budget per step",
+            "mean NLL (nat/token)",
+            "top choice differs",
+            "windows",
+            "positions",
         ],
         rows,
     )
@@ -279,13 +279,13 @@ def main():
             )
     table(
         [
-            "前缀 token",
-            "来源→目标",
-            "per_loop 冷启动 NLL",
-            "last_loop 复用 NLL",
-            "首选不同",
-            "窗口数",
-            "位置数",
+            "prefix tokens",
+            "source → target",
+            "per_loop cold NLL",
+            "last_loop reuse NLL",
+            "top choice differs",
+            "windows",
+            "positions",
         ],
         rows,
     )

@@ -1,4 +1,4 @@
-双服务复查,遍次,热身遍数,主线程编译,最长首 token（s）,超过 1 s 的请求,总吞吐 token/s,功率限制采样
+dual-service recheck,run,warm-up runs,main-thread compilations,longest first token (s),requests over 1 s,total throughput token/s,sampled power limit
 shared-queue,1,1,0,0.553,0,808.0,48/51
 shared-queue,2,1,0,0.553,0,806.5,51/51
 fixed-lanes,1,1,0,0.502,0,902.4,46/46

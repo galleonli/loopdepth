@@ -1,4 +1,4 @@
-系统,遍,次数标签,完成请求,首 token P50 ms,P95 ms,出字间隔 P50 ms,P95 ms
+system,run,pass label,completed requests,first token P50 ms,first token P95 ms,inter-token P50 ms,inter-token P95 ms
 all-min,1,2,424,120.407,745.828,18.458,86.951
 all-min,1,5,56,137.266,455.244,18.479,86.467
 all-min,2,2,435,125.732,815.807,18.511,88.203

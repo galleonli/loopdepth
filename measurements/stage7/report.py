@@ -80,14 +80,14 @@ def unit():
                 ],
             ]
         )
-    table(["引擎", "通过", "失败", "跳过", "错误"], totals)
+    table(["engine", "passed", "failed", "skipped", "errors"], totals)
     diff = [
-        [k, data["stock"].get(k, "未收录"), data["clean"].get(k, "未收录")]
+        [k, data["stock"].get(k, "not included"), data["clean"].get(k, "not included")]
         for k in sorted(data["stock"].keys() | data["clean"].keys())
         if data["stock"].get(k) != data["clean"].get(k)
     ]
     csv_out(p / "different.csv", ["test", "stock", "clean"], diff)
-    table(["结果不同的测试", "原版", "本分支"], diff or [["无", "—", "—"]])
+    table(["tests with different outcomes", "stock", "this branch"], diff or [["none", "—", "—"]])
 
 
 def capacity():
@@ -126,29 +126,29 @@ def capacity():
                 lats.append([system, rep, d, len(selected), *row_latency(selected)])
     table(
         [
-            "系统",
-            "遍",
-            "完成请求",
-            "报错请求",
-            "抢占增量",
-            "输出 token/s",
-            "开始前 KV %",
-            "结束后 KV %",
-            "KV 峰值 %",
-            "运行请求数 P50",
+            "system",
+            "run",
+            "completed requests",
+            "failed requests",
+            "preemption increase",
+            "output token/s",
+            "KV % before",
+            "KV % after",
+            "KV peak %",
+            "running requests P50",
         ],
         rows,
     )
     table(
         [
-            "系统",
-            "遍",
-            "次数标签",
-            "完成请求",
-            "首 token P50 ms",
-            "P95 ms",
-            "出字间隔 P50 ms",
-            "P95 ms",
+            "system",
+            "run",
+            "pass label",
+            "completed requests",
+            "first token P50 ms",
+            "first token P95 ms",
+            "inter-token P50 ms",
+            "inter-token P95 ms",
         ],
         lats,
     )
@@ -229,19 +229,19 @@ def capacity():
     )
     table(
         [
-            "池 GiB",
-            "遍",
-            "完成请求",
-            "报错请求",
-            "完成会话",
-            "抢占增量",
-            "第二轮命中请求",
-            "命中 token",
-            "来源 2 次请求",
-            "来源 3 次请求",
-            "第二轮首 token P50 ms",
-            "开始前 KV %",
-            "结束后 KV %",
+            "pool GiB",
+            "run",
+            "completed requests",
+            "failed requests",
+            "completed sessions",
+            "preemption increase",
+            "second-turn requests with hits",
+            "hit tokens",
+            "source 2-pass requests",
+            "source 3-pass requests",
+            "second-turn first-token P50 ms",
+            "KV % before",
+            "KV % after",
         ],
         session,
     )
@@ -298,9 +298,9 @@ def mixed():
                     hist.append(
                         [mix, c, *[bins[i] for i in range(1, 6)], sum(bins.values())]
                     )
-    table(["系统", "次数组合", "并发", "吞吐中位数", "最小值", "最大值"], speed)
+    table(["system", "pass mix", "concurrency", "median throughput", "minimum", "maximum"], speed)
     table(
-        ["次数组合", "并发", "1 种", "2 种", "3 种", "4 种", "5 种", "纯解码步合计"],
+        ["pass mix", "concurrency", "1 depth", "2 depths", "3 depths", "4 depths", "5 depths", "total pure decode steps"],
         hist,
     )
     csv_out(
@@ -365,27 +365,27 @@ def regression():
             )
     table(
         [
-            "模型",
-            "阶段",
-            "位置",
-            "前二 ID 不同",
-            "前二 logprob 位不同",
-            "生成 token 比较数",
-            "生成 token 不同",
+            "model",
+            "stage",
+            "position",
+            "top-two IDs differ",
+            "top-two logprob bits differ",
+            "generated tokens compared",
+            "generated tokens differ",
         ],
         pairs,
     )
     table(
         [
-            "模型",
-            "并发",
-            "原版遍 1",
-            "遍 2",
-            "遍 3",
-            "本分支遍 1",
-            "遍 2",
-            "遍 3",
-            "中位吞吐比",
+            "model",
+            "concurrency",
+            "stock run 1",
+            "stock run 2",
+            "stock run 3",
+            "this branch run 1",
+            "this branch run 2",
+            "this branch run 3",
+            "median throughput ratio",
         ],
         perf,
     )

@@ -1,4 +1,4 @@
-前缀 token,来源→目标,per_loop 冷启动 NLL,last_loop 复用 NLL,首选不同,窗口数,位置数
+prefix tokens,source → target,per_loop cold NLL,last_loop reuse NLL,top choice differs,windows,positions
 1792,1→1,2.196238,2.196,277,60,15360
 1792,2→2,2.162187,2.162762,463,60,15360
 1792,4→4,2.1566,2.15652,441,60,15360

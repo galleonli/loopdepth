@@ -1,6 +1,6 @@
-上限,次数,并发,原版遍数,原版 tok/s,改后遍数,改后 tok/s,差 %
+limit,passes,concurrency,stock runs,stock tok/s,modified runs,modified tok/s,difference %
 3,1,8,7,1248.0,3,1232.6,-1.2
-3,1,32,0,无零编译遍,3,2735.5,—
+3,1,32,0,no zero-compilation run,3,2735.5,—
 3,2,8,7,857.7,3,852.6,-0.6
 3,2,32,3,1878.4,3,1870.3,-0.4
 5,3,8,7,649.8,3,641.9,-1.2

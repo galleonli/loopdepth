@@ -1,4 +1,4 @@
-复用,首轮上下文 token,深度,会话,热身遍数,第二轮首 token P50 ms,P95 ms,第二轮平均命中 token,两轮 KV 峰值 GiB
+reuse,first-turn context tokens,depth,sessions,warm-up runs,second-turn first-token P50 ms,P95 ms,second-turn mean hit tokens,KV peak over both turns GiB
 full,2000,2→3,40,2,172.7,201.1,1984.0,8.692
 full,2000,3→2,40,2,133.6,151.6,1984.0,13.178
 full,2000,3→3,40,2,174.1,201.8,1984.0,13.178

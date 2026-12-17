@@ -1,4 +1,4 @@
-组合,系统,负载,遍数,吞吐中位数,最小值,最大值
+mix,system,load,runs,median throughput,minimum,maximum
 2-3-50,all-max,c16,3,849.34,848.547,856.232
 2-3-50,all-max,c32,3,1171.703,1165.322,1173.371
 2-3-50,all-max,c4,3,392.503,390.796,394.444

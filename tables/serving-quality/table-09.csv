@@ -1,4 +1,4 @@
-组合,系统,端口,遍次,调度步,解码请求步数,预填 token
+mix,system,port,run,scheduling steps,decode request-steps,prefill tokens
 2-3-50,all-max,8000,r1,1312,30240,122880
 2-3-50,all-max,8000,r2,1300,30240,122880
 2-3-90,all-max,8000,r1,1239,30240,122880

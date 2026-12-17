@@ -1,4 +1,4 @@
-配置,来源→目标,窗口,有命中 / 整段命中,位置,首选 ID 不同,任一候选 ID 不同,任一分数位不同
+configuration,source → target,window,any hit / whole-prefix hit,position,top ID differs,any candidate ID differs,any score bit differs
 off,5→3,200,0 / 0,25600,0,0,0
 down,5→3,200,200 / 200,25600,1285,4410,25600
 full,5→3,200,200 / 200,25600,1285,4410,25600

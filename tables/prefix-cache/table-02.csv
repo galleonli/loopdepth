@@ -1,4 +1,4 @@
-深度,路径,位置,比较,任一候选 ID 不同,任一分数位不同,两者均一致
+depth,path,position,comparison,any candidate ID differs,any score bit differs,both agree
 1,prompt,51200,original-rerun,0,0,51200
 1,prompt,51200,cap3,0,0,51200
 1,prompt,51200,cap5,0,0,51200

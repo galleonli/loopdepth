@@ -1,4 +1,4 @@
-配置,深度,实际来源,命中 token,分组编号,命中块/组,新增块/组,持有块/组
+configuration,depth,actual source,hit tokens,group index,hit blocks / group,new blocks / group,held blocks / group
 off,3→2,—,0,"0–5, 12–17, 24–29",0,16,16
 off,3→2,—,0,"6–11, 18–23, 30–35",0,4,4
 off,3→2,—,0,36–71,0,0,0

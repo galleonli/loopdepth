@@ -1,4 +1,4 @@
-kernel 组,2 次 µs,2 次 calls,5 次 µs,5 次 calls,差值 µs,calls 差值
+kernel group,µs at 2 passes,calls at 2 passes,µs at 5 passes,calls at 5 passes,difference µs,calls difference
 _expert_gemm,2048.9,64,4123.5,136,2074.6,72
 _qkv_bmm_kernel,431.9,16,1405.98,52,974.08,36
 _ll_gemm_kernel,1677.06,117,2523.63,309,846.57,192
@@ -19,4 +19,4 @@ at::native::elementwise_kernel,2.78,1,2.88,1,0.1,0
 _get_num_sampled_and_rejected_kernel,2.36,1,2.44,1,0.08,0
 _rms_norm_kernel,1.77,1,1.85,1,0.08,0
 _gumbel_combine_kernel,1.46,1,1.46,1,0.0,0
-全部组合计,6547.58,642,12604.03,1488,6056.45,846
+all groups,6547.58,642,12604.03,1488,6056.45,846

@@ -1,4 +1,4 @@
-阶段,题集,来源深度,目标深度,遍次,题数,通过,无最终答案,耗尽生成上限,命中不足 90%
+stage,problem set,source depth,target depth,run,problems,passed,no final answer,hit generation limit,hit below 90%
 pilot,lcb,—,1,1,150,25,115,116,—
 pilot,lcb,—,3,1,150,79,66,70,—
 pilot,math,—,1,1,150,96,24,24,—

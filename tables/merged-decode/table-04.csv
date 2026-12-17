@@ -1,4 +1,4 @@
-配置,实测题数,先导热身遍数,正式热身遍数,通过,缺最终程序,"达到 30,000 token",总输出 token
+configuration,measured problems,pilot warm-up runs,formal warm-up runs,passed,missing final program,"reached 30,000 tokens",total output tokens
 d2-r1,300,2,2,184,88,89,4209853
 d3-r1,300,3,2,225,49,50,3213503
 d3-r2,300,2,3,213,60,60,3418975

@@ -1,4 +1,4 @@
-服务目录,启动秒,FULL 图数,其中分段解码图,PIECEWISE 内部图数,捕获占用 GiB
+service directory,startup s,FULL graphs,of which segmented decode graphs,PIECEWISE internal graphs,capture memory GiB
 a1/part2/full/service,44.0,21,—,—,0.29
 a1/part2/off/service,236.0,21,—,—,0.29
 a2/full/service,42.0,35,—,—,0.58

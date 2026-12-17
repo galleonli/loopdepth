@@ -1,4 +1,4 @@
-次数,批,median_us,单次最小 µs,单次最大 µs,组中位最小 µs,组中位最大 µs,span_us,busy_us,pre_forward_us,calls
+passes,batch,median_us,min single µs,max single µs,min group median µs,max group median µs,span_us,busy_us,pre_forward_us,calls
 2,n1,4631.552,4625.41,4641.82,4630.545,4633.6,4704.84,4738.8,100.13,642
 2,n3,6509.568,6476.83,6539.26,6504.48,6513.68,6516.21,6547.16,330.34,642
 2,n8,7545.856,7534.59,7562.24,7543.295,7547.9,7613.4,7647.71,912.67,642

@@ -1,4 +1,4 @@
-固定批检查,阶段,输入组数,位置,全词表位模式不同,最大绝对差,首选不同
+fixed-batch check,stage,input groups,position,full-vocabulary bit pattern differs,max absolute difference,top choice differs
 a-d1,decode,8,64,0,0,0
 a-d1,prefill,8,1024,0,0,0
 a-d2,decode,8,64,0,0,0

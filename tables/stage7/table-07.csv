@@ -1,4 +1,4 @@
-系统,次数组合,并发,吞吐中位数,最小值,最大值
+system,pass mix,concurrency,median throughput,minimum,maximum
 fixed1,123,8,1009.56,1009.27,1016.16
 fixed1,123,32,2134.52,2123.54,2155.11
 fixed2,123,8,681.04,679.03,685.33

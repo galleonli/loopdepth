@@ -1,4 +1,4 @@
-题集,次数,遍次,题数,通过,缺最终答案,到达上限,总输出 token
+problem set,passes,run,problems,passed,missing final answer,hit the limit,total output tokens
 lcb,3,1,300,242,34,35,2913968
 lcb,3,2,300,227,42,42,2872319
 math,3,1,262,205,6,6,616525

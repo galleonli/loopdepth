@@ -1,3 +1,3 @@
-前缀来源,实际命中 token,全注意力组可命中 token,滑动窗口组可命中 token
+prefix source,actual hit tokens,"hittable tokens, full-attention group","hittable tokens, sliding-window group"
 decode,1984,2048,1984
 prefill,2048,2048,2048

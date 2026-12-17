@@ -1,4 +1,4 @@
-数据集,k,遍,题数,通过,缺最终答案,达到上限,输出 token
+dataset,k,run,problems,passed,missing final answer,reached the limit,output tokens
 lcb,1,1,300,220,29,31,4532223
 lcb,2,1,300,240,17,17,3948717
 lcb,2,2,300,244,16,17,4052560
